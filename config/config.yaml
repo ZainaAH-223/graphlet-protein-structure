@@ -4,6 +4,8 @@ seed: 42
 network:
   cutoff: 7.5                          # Cα–Cα contact cutoff (Å), main analysis. GR-Align default; GRAFENE Cα setting
   cutoffs_sweep: [6.0, 7.0, 7.5, 8.0, 9.0, 10.0]
+  min_nodes: 100                       # >=100 nodes: Newaz et al. 2020; GRAFENE
+  min_diameter: 6                      # diameter >= 6: Faisal et al. 2017; Newaz et al. 2020
 
 graphlets:
   orca: tools/orca/orca
