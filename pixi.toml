@@ -33,6 +33,7 @@ setup-orca = { cmd = "python scripts/setup_orca.py", description = "Download, co
 test-pipeline = { cmd = "python scripts/test_pipeline.py", depends-on = ["download", "setup-orca"] }
 select-dataset = { cmd = "python scripts/select_dataset.py", depends-on = ["download"] }
 extract-domains = { cmd = "python scripts/extract_domains.py", depends-on = ["select-dataset"] }
+fetch-methods = { cmd = "python scripts/fetch_methods.py", depends-on = ["select-dataset"] }
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
