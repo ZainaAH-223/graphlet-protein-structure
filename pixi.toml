@@ -36,6 +36,7 @@ extract-domains = { cmd = "python scripts/extract_domains.py", depends-on = ["se
 fetch-methods = { cmd = "python scripts/fetch_methods.py", depends-on = ["select-dataset"] }
 finalize-domains = { cmd = "python scripts/finalize_domains.py", depends-on = ["extract-domains", "fetch-methods"] }
 build-networks = { cmd = "python scripts/build_networks.py", depends-on = ["finalize-domains"] }
+count-graphlets = { cmd = "python scripts/count_graphlets.py", depends-on = ["build-networks"] }
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
