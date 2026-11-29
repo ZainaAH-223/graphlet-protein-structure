@@ -38,6 +38,8 @@ finalize-domains = { cmd = "python scripts/finalize_domains.py", depends-on = ["
 build-networks = { cmd = "python scripts/build_networks.py", depends-on = ["finalize-domains"] }
 count-graphlets = { cmd = "python scripts/count_graphlets.py", depends-on = ["build-networks"] }
 count-ordered-graphlets = { cmd = "python scripts/count_ordered_graphlets.py", depends-on = ["build-networks"] }
+evaluate = { cmd = "python scripts/evaluate.py", depends-on = ["count-graphlets", "count-ordered-graphlets", "network-measures"] }
+network-measures = { cmd = "python scripts/network_measures.py", depends-on = ["build-networks"] }
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"

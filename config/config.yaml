@@ -29,3 +29,8 @@ dataset:
   folds_per_class: auto       # auto = largest number of qualifying folds every class can supply (balanced)
   per_fold: 30                # domains per fold = GRAFENE minimum category size (Faisal et al. 2017)
   candidates_per_fold: 45     # ranked spares, so failed structure checks can be replaced
+
+evaluation:
+  pca_variance: 0.90          # first r PCs explaining >= 90% of the variance (Faisal et al. 2017)
+  pca_min_components: 2       # r >= 2 (Faisal et al. 2017)
+  pca_scale: [false, true]    # first = main analysis (centre only, prcomp default as Newaz et al. 2020); true = robustness check
