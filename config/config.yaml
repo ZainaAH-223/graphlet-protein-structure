@@ -34,3 +34,4 @@ evaluation:
   pca_variance: 0.90          # first r PCs explaining >= 90% of the variance (Faisal et al. 2017)
   pca_min_components: 2       # r >= 2 (Faisal et al. 2017)
   pca_scale: [false, true]    # first = main analysis (centre only, prcomp default as Newaz et al. 2020); true = robustness check
+  length_match: 10            # length-matched pairs: |Δ residues| <= 10 (own setting; GRAFENE's equal-size sets as a pair filter)

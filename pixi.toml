@@ -40,6 +40,7 @@ count-graphlets = { cmd = "python scripts/count_graphlets.py", depends-on = ["bu
 count-ordered-graphlets = { cmd = "python scripts/count_ordered_graphlets.py", depends-on = ["build-networks"] }
 evaluate = { cmd = "python scripts/evaluate.py", depends-on = ["count-graphlets", "count-ordered-graphlets", "network-measures"] }
 network-measures = { cmd = "python scripts/network_measures.py", depends-on = ["build-networks"] }
+length-sensitivity = { cmd = "python scripts/length_sensitivity.py", depends-on = ["evaluate"] }
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
