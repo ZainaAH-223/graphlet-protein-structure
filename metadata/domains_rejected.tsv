@@ -1,8 +1,10 @@
 domain	class	fold	fold_name	superfamily	length	resolution	rank	reason
+3qc1A01	1	1.25.40	Serine Threonine Protein Phosphatase 5, Tetratricopeptide repeat	1.25.40.540	151	2.35	16	network at 7.5 Å: disconnected
 3c8gD00	1	1.20.120	Four Helix Bundle (Hemerythrin (Met), subunit A)	1.20.120.330	153	2.5	21	non-standard residues: MLY
 1yyvB00	1	1.10.10	Arc Repressor Mutant, subunit A	1.10.10.10	107	2.35	1	non-standard residues: MLY
 4b8xA00	1	1.10.10	Arc Repressor Mutant, subunit A	1.10.10.10	139	1.25	12	non-standard residues: CME
 2isyA01	1	1.10.10	Arc Repressor Mutant, subunit A	1.10.10.10	137	1.96	23	non-standard residues: CSO
+3m8eA00	1	1.10.10	Arc Repressor Mutant, subunit A	1.10.10.10	101	2.0	30	network at 7.5 Å: disconnected
 2cmrA00	1	1.20.58	Methane Monooxygenase Hydroxylase; Chain G, domain 1	1.20.58.1860	195	2.0	8	residue without Cα
 2yikA00	1	1.50.10	Glycosyltransferase	1.50.10.10	494	2.1	15	residue without Cα
 5a1nB00	1	1.20.1050	Glutathione S-transferase Yfyf (Class Pi); Chain A, domain 2	1.20.1050.130	205	2.1	14	residue without Cα
@@ -12,6 +14,8 @@ domain	class	fold	fold_name	superfamily	length	resolution	rank	reason
 2wtvA02	1	1.10.510	Transferase(Phosphotransferase); domain 1	1.10.510.10	167	2.4	12	non-standard residues: CME,TPO
 3g2fA02	1	1.10.510	Transferase(Phosphotransferase); domain 1	1.10.510.10	215	2.35	17	non-standard residues: CAS
 1yhsA02	1	1.10.510	Transferase(Phosphotransferase); domain 1	1.10.510.10	179	2.15	31	non-standard residues: CME,SEP
+5cemA02	1	1.10.510	Transferase(Phosphotransferase); domain 1	1.10.510.10	179	2.1	34	network at 7.5 Å: disconnected
+2z2wA02	1	1.10.510	Transferase(Phosphotransferase); domain 1	1.10.510.10	176	2.22	36	non-standard residues: CSO
 4wpzA00	1	1.10.630	Cytochrome p450	1.10.630.10	386	2.1	9	non-standard residues: CSD
 1gwiA00	1	1.10.630	Cytochrome p450	1.10.630.10	403	1.92	16	residue without Cα
 1h5zA00	1	1.10.630	Cytochrome p450	1.10.630.10	435	2.05	27	residue without Cα
@@ -25,10 +29,21 @@ domain	class	fold	fold_name	superfamily	length	resolution	rank	reason
 2ogiB00	1	1.10.3210	Hypothetical protein af1432	1.10.3210.10	191	1.85	4	residue without Cα
 4bhuA00	2	2.60.40	Immunoglobulin-like	2.60.40.3490	123	1.91	13	non-standard residues: MLY
 3ufiA02	2	2.60.40	Immunoglobulin-like	2.60.40.2630	110	2.18	22	non-standard residues: MLY
+4aezA00	2	2.130.10	Methylamine Dehydrogenase; Chain H	2.130.10.10	326	2.3	4	network at 7.5 Å: disconnected
+1k8kC00	2	2.130.10	Methylamine Dehydrogenase; Chain H	2.130.10.10	354	2.0	5	network at 7.5 Å: disconnected
 4pswB00	2	2.130.10	Methylamine Dehydrogenase; Chain H	2.130.10.10	365	2.1	21	non-standard residues: TPO
 3rwxA02	2	2.40.128	Lipocalin	2.40.128.350	121	2.4	27	non-standard residues: MLY
 1lfoA00	2	2.40.128	Lipocalin	2.40.128.20	126	2.3	29	non-standard residues: SMC
+1dx5M02	2	2.40.10	Thrombin, subunit H	2.40.10.10	119	2.3	3	network at 7.5 Å: disconnected
+1orfA02	2	2.40.10	Thrombin, subunit H	2.40.10.10	105	2.4	4	network at 7.5 Å: disconnected
+3dfjA02	2	2.40.10	Thrombin, subunit H	2.40.10.10	113	1.45	7	network at 7.5 Å: disconnected
+2oq5A02	2	2.40.10	Thrombin, subunit H	2.40.10.10	104	1.61	12	network at 7.5 Å: disconnected
+2olgA01	2	2.40.10	Thrombin, subunit H	2.40.10.10	129	1.7	16	network at 7.5 Å: disconnected
+3tk9A02	2	2.40.10	Thrombin, subunit H	2.40.10.10	107	2.2	31	network at 7.5 Å: disconnected
+5pabH01	2	2.40.10	Thrombin, subunit H	2.40.10.10	126	1.99	34	non-standard residues: MHO
 2vw9B00	2	2.40.50	OB fold (Dihydrolipoamide Acetyltransferase, E2P)	2.40.50.140	106	2.3	10	residue without Cα
+1xjvA01	2	2.40.50	OB fold (Dihydrolipoamide Acetyltransferase, E2P)	2.40.50.140	142	1.73	11	network at 7.5 Å: disconnected
+1fguB02	2	2.40.50	OB fold (Dihydrolipoamide Acetyltransferase, E2P)	2.40.50.140	124	2.5	19	network at 7.5 Å: disconnected
 2vqeL00	2	2.40.50	OB fold (Dihydrolipoamide Acetyltransferase, E2P)	2.40.50.140	125	2.5	20	residue without Cα
 6sxtA02	2	2.80.10	Trefoil (Acidic Fibroblast Growth Factor, subunit A)	2.80.10.50	162	1.47	14	non-standard residues: ALA
 1eazA00	2	2.30.29	PH-domain like	2.30.29.30	104	1.4	16	residue without Cα
@@ -44,7 +59,10 @@ domain	class	fold	fold_name	superfamily	length	resolution	rank	reason
 4ghbA00	2	2.40.160	Porin	2.40.160.190	253	2.32	14	residue without Cα
 1yg9A03	2	2.40.70	Cathepsin D, subunit A; domain 1	2.40.70.10	116	1.3	1	non-standard residues: CSX
 4mdwA00	2	2.30.30	SH3 type barrels.	2.30.30.1210	127	2.0	6	non-standard residues: MLY
+6hbzA01	2	2.60.200	Tumour Suppressor Smad4	2.60.200.20	103	1.79	3	network at 7.5 Å: disconnected
+3afoB02	2	2.60.200	Tumour Suppressor Smad4	2.60.200.30	137	2.0	8	network at 7.5 Å: disconnected
 2jkdB00	2	2.60.200	Tumour Suppressor Smad4	2.60.200.20	147	2.5	23	residue without Cα
+3c8vA02	2	2.160.10	UDP N-Acetylglucosamine Acyltransferase; domain 1	2.160.10.10	229	2.28	4	network at 7.5 Å: disconnected
 4if2A00	3	3.20.20	TIM Barrel	3.20.20.140	323	2.27	6	non-standard residues: KCX
 7c79I01	3	3.20.20	TIM Barrel	3.20.20.140	239	2.5	7	method: ELECTRON MICROSCOPY
 3wdqA00	3	3.20.20	TIM Barrel	3.20.20.80	329	1.3	32	non-standard residues: SME
@@ -58,18 +76,23 @@ domain	class	fold	fold_name	superfamily	length	resolution	rank	reason
 3dzzA02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	237	1.61	5	non-standard residues: LLP
 1ax4A02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	261	2.1	15	non-standard residues: LLP
 4k2bA01	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	300	2.31	20	non-standard residues: LLP
+2x3lB02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	233	2.0	23	network at 7.5 Å: disconnected
 2qlrA02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	237	2.3	26	non-standard residues: LLP
 3lwsA01	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	245	2.0	32	non-standard residues: LLP
 2z61A02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	207	2.2	34	non-standard residues: LLP
 3ffrA02	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	241	1.75	36	non-standard residues: LLP
 1cs1A01	3	3.40.640	Aspartate Aminotransferase; domain 2	3.40.640.10	244	1.5	38	non-standard residues: LLP
+3kg8A01	3	3.10.129	Thiol Ester Dehydrase; Chain A	3.10.129.10	130	2.45	22	network at 7.5 Å: disconnected
 2w3xB00	3	3.10.129	Thiol Ester Dehydrase; Chain A	3.10.129.10	145	1.75	25	residue without Cα
 3iuzA00	3	3.10.180	2,3-Dihydroxybiphenyl 1,2-Dioxygenase; domain 1	3.10.180.50	309	1.9	9	non-standard residues: MLY
+4jxuA01	3	3.30.470	D-amino Acid Aminotransferase; Chain A, domain 1	3.30.470.10	126	2.4	29	network at 7.5 Å: disconnected
 4v2pA01	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	172	1.67	13	non-standard residues: CSD
 4c2jA01	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	207	2.0	16	non-standard residues: CSO
 8cuyA02	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	427	2.4	18	method: ELECTRON MICROSCOPY
 4f32A01	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	263	1.9	21	non-standard residues: CSU
+6mhlB01	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	417	1.82	27	network at 7.5 Å: disconnected
 3zbgA00	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	430	1.85	33	non-standard residues: OCS
+6bjaA01	3	3.40.47	Peroxisomal Thiolase; Chain A, domain 1	3.40.47.10	198	1.6	36	non-standard residues: CSO
 4jf6A00	3	3.40.710	Beta-lactamase	3.40.710.10	238	2.5	12	non-standard residues: KCX
 1mwsA04	3	3.40.710	Beta-lactamase	3.40.710.10	330	2.0	13	non-standard residues: NC1
 1k38A00	3	3.40.710	Beta-lactamase	3.40.710.10	238	1.5	28	non-standard residues: KCX

@@ -10,6 +10,10 @@ Checks, in order (first failure is recorded):
   2. one chain in the domain file
   3. only standard amino acids (MSE selenomethionine counted as MET)
   4. every residue has a Cα atom
+  5. network filters at the main contact cutoff (Faisal et al. 2017; Newaz et al. 2020):
+     >= min_nodes nodes, one connected component, diameter >= min_diameter.
+     Applied here, before the per-fold count, so failures are replaced by spares
+     and every fold keeps per_fold domains (GRAFENE's >= 30 rule).
 Chain breaks (missing loops) are allowed, as in GRAFENE (Faisal et al. 2017); badly
 broken structures are caught later by the network filters (connected, diameter >= 6).
 The largest consecutive Cα gap is recorded per domain (column max_ca_gap) for reporting.
@@ -19,10 +23,13 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+
+from psn import contact_edges, network_stats, passes_filters, residues_of
 from Bio.PDB import PDBParser
 from Bio.PDB.Polypeptide import is_aa
 
-cfg = yaml.safe_load(open("config/config.yaml"))["dataset"]
+full_cfg = yaml.safe_load(open("config/config.yaml"))
+cfg, net = full_cfg["dataset"], full_cfg["network"]
 PER_FOLD = cfg["per_fold"]
 DOMAINS = Path("data/raw/cath/domains")
 parser = PDBParser(QUIET=True)
@@ -64,6 +71,13 @@ def check(domain):
         return "residue without Cα", ""
     ca = np.array([r["CA"].coord for r in residues])
     gaps = np.linalg.norm(np.diff(ca, axis=0), axis=1)
+    ca2, pos, _ = residues_of(domain)                   # same residue rules as the networks
+    edges = contact_edges(ca2, net["cutoff"])
+    connected, diameter = network_stats(len(pos), edges)
+    if not passes_filters(len(pos), connected, diameter, net["min_nodes"], net["min_diameter"]):
+        why = ("< %d nodes" % net["min_nodes"] if len(pos) < net["min_nodes"]
+               else "disconnected" if not connected else f"diameter {diameter}")
+        return f"network at {net['cutoff']} Å: {why}", ""
     return None, f"{gaps.max():.1f}" if len(gaps) else ""
 
 
