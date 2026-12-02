@@ -1,0 +1,151 @@
+acc	disprot_id	name	organism	length	disorder_content	disprot_regions
+P53551	DP00423	Histone H1	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	258	0.3605	166-258
+P16050	DP02162	Arachidonate 15-lipoxygenase	Homo sapiens	662	0.213	22-162
+Q8ZRW0	DP02518	LPS-assembly protein LptD	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	786	0.285	1-224
+Q9JJW6	DP03043	Aly/REF export factor 2	Mus musculus	218	0.2569	19-74
+P28229	DP01464	Gap junction gamma-1 protein	Mus musculus	396	0.2601	265-332;362-396
+G5EFU3	DP04007	Ce-LEA	Caenorhabditis elegans	733	0.6508	226-702
+Q8N4Q1	DP00912	Mitochondrial intermembrane space import and assembly protein 40	Homo sapiens	142	0.2535	107-142
+P0A9K9	DP00766	FKBP-type peptidyl-prolyl cis-trans isomerase SlyD	Escherichia coli (strain K12)	196	0.2245	153-196
+P15927	DP01361	Replication protein A 32 kDa subunit	Homo sapiens	270	0.5111	1-42;175-270
+Q9UJY1	DP04309	Heat shock protein beta-8	Homo sapiens	196	0.5867	1-89;171-196
+A0A8I6XZQ2	DP04428	NAC domain-containing protein	Hordeum vulgare subsp. vulgare	355	0.5155	173-355
+Q9HWW5	DP04481	DUF2796 domain-containing protein	Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)	196	0.2347	18-36;111-137
+Q01081	DP01456	Splicing factor U2AF 35 kDa subunit	Homo sapiens	240	0.4792	38-152
+Q2FZ56	DP04615	Transcription factor FapR	Staphylococcus aureus (strain NCTC 8325 / PS 47)	190	0.3737	1-71
+P0C1H4	DP01649	Histone H2B 5	Gallus gallus	126	0.2778	1-35
+Q99801	DP00683	Homeobox protein Nkx-3.1	Homo sapiens	234	0.4829	1-113
+Q59472	DP01029	Diol dehydrase gamma subunit	Klebsiella oxytoca	173	0.2081	1-36
+E1BSW7	DP02079	Centromere protein S	Gallus gallus	139	0.2374	107-139
+P78362	DP02591	SRSF protein kinase 2	Homo sapiens	688	0.5247	1-80;231-511
+B6KJB6	DP01535	Putative transmembrane protein	Toxoplasma gondii (strain ATCC 50861 / VEG)	542	0.3801	337-542
+P28472	DP03976	Gamma-aminobutyric acid receptor subunit beta-3	Homo sapiens	473	0.2156	338-439
+P23110	DP03723	Albumin-8	Helianthus annuus	141	0.2128	39-48;68-87
+Q9Y6K9	DP02269	NF-kappa-B essential modulator	Homo sapiens	419	0.2554	1-43;150-192;252-272
+P49802	DP04098	Regulator of G-protein signaling 7	Homo sapiens	495	0.2	1-17;219-255;451-495
+Q9X0Q3	DP00863	Transcriptional regulator, crp family	Thermotoga maritima (strain ATCC 43589 / MSB8 / DSM 3109 / JCM 10099)	201	0.3582	130-201
+P52298	DP00393	Nuclear cap-binding protein subunit 2	Homo sapiens	156	0.4679	1-37;121-156
+P06400	DP01426	Retinoblastoma-associated protein	Homo sapiens	928	0.2974	84-93;245-269;346-370;500-513;577-635;786-928
+Q9ERE7	DP02314	LRP chaperone MESD	Mus musculus	224	0.3304	29-102
+Q9H832	DP00953	Ubiquitin-conjugating enzyme E2 Z	Homo sapiens	354	0.3588	1-99;327-354
+Q8IY63	DP03694	Angiomotin-like protein 1	Homo sapiens	956	0.2165	178-384
+P0AFF6	DP03333	Transcription termination/antitermination protein NusA	Escherichia coli (strain K12)	495	0.596	201-495
+O33599	DP00352	Glycyl-glycine endopeptidase LytM	Staphylococcus aureus (strain NCTC 8325)	316	0.3038	26-44;108-184
+Q15583	DP02449	Homeobox protein TGIF1	Homo sapiens	401	0.3092	150-167;235-248;256-347
+P55036	DP01192	26S proteasome non-ATPase regulatory subunit 4	Homo sapiens	377	0.2228	246-256;305-377
+Q80ZV0	DP01594	Ribonuclease H2 subunit B	Mus musculus	308	0.5	103-145;182-266;283-308
+P0AB38	DP03388	Penicillin-binding protein activator LpoB	Escherichia coli (strain K12)	213	0.2817	21-80
+P31109	DP00113	Synaptobrevin homolog 1	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	117	0.7949	1-93
+Q9Y6G9	DP02547	Cytoplasmic dynein 1 light intermediate chain 1	Homo sapiens	523	0.26	388-523
+O93568	DP03951	Fibrinogen gamma chain	Gallus gallus	435	0.2253	30-111;420-435
+Q91006	DP01033	Tropomodulin	Gallus gallus	359	0.2563	1-92
+P0CL43	DP04381	SPI-1 type 3 secretion system pilotin	Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)	147	0.381	27-82
+G1TDB3	DP00882	Uncharacterized protein	Oryctolagus cuniculus	124	0.3952	1-39;115-124
+O14352	DP02068	Probable U6 snRNA-associated Sm-like protein LSm4	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	121	0.2562	1-11;72-91
+Q647G9	DP00942	Conglutin	Arachis hypogaea	145	0.3103	22-34;57-71;129-145
+P15382	DP00796	Potassium voltage-gated channel subfamily E member 1	Homo sapiens	129	0.5039	24-45;72-91;107-129
+P50097	DP00399	Inosine-5'-monophosphate dehydrogenase	Tritrichomonas foetus	503	0.3439	102-221;314-327;413-431;484-503
+Q08050	DP02411	Forkhead box protein M1	Homo sapiens	763	0.2792	1-114;222-231;327-360;694-748
+P02489	DP04261	Alpha-crystallin A chain	Homo sapiens	173	0.4913	1-60;149-173
+P19594	DP01154	2S albumin	Glycine max	158	0.2722	22-64
+P31170	DP04475	Heat shock protein 21, chloroplastic	Arabidopsis thaliana	227	0.5947	1-135
+P02294	DP04415	Histone H2B.2	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	131	0.2672	1-35
+O75683	DP02009	Surfeit locus protein 6	Homo sapiens	361	0.5402	1-195
+E6PBU9	DP00752	40S ribosomal protein rpS31e	Tetrahymena thermophila	189	0.3757	1-71
+P84243	DP03908	Histone H3.3	Homo sapiens	136	0.2794	1-38
+O00571	DP02192	ATP-dependent RNA helicase DDX3X	Homo sapiens	662	0.2523	1-167
+P27356	DP00992	Methane monooxygenase regulatory protein B	Methylosinus trichosporium	138	0.3406	1-35;127-138
+O96017	DP01797	Serine/threonine-protein kinase Chk2	Homo sapiens	543	0.2873	1-91;254-268;377-387;505-543
+P0AFC3	DP03504	NADH-quinone oxidoreductase subunit A	Escherichia coli (strain K12)	147	0.3741	1-14;39-59;128-147
+Q9NY12	DP04253	H/ACA ribonucleoprotein complex subunit 1	Homo sapiens	217	0.553	1-64;162-217
+Q9VVI2	DP03804	Enhancer of mRNA-decapping protein 3	Drosophila melanogaster	680	0.3941	71-338
+P25916	DP01316	Polycomb complex protein BMI-1	Mus musculus	324	0.4167	106-240
+Q14457	DP01149	Beclin-1	Homo sapiens	450	0.3467	1-156
+O35718	DP00446	Suppressor of cytokine signaling 3	Mus musculus	225	0.4	15-28;128-163;186-225
+Q15185	DP00358	Prostaglandin E synthase 3	Homo sapiens	160	0.2375	123-160
+P49799	DP00063	Regulator of G-protein signaling 4	Rattus norvegicus	205	0.3756	1-50;179-205
+B2CZL6	DP04332	Glycosyltransferase	Pilosella officinarum	545	0.2495	1-19;86-113;208-243;300-314;373-399;484-494
+O82132	DP02209	Dehydration-responsive element-binding protein 2A	Arabidopsis thaliana	335	0.5015	168-335
+Q86UE8	DP02475	Serine/threonine-protein kinase tousled-like 2	Homo sapiens	772	0.2591	1-200
+A0A0J9X1Q5	DP00913	Aminotransferase PigE	Serratia sp. (strain FS14)	853	0.4572	1-371;746-764
+Q8GXC2	DP04240	Myb family transcription factor PHL4	Arabidopsis thaliana	397	0.6448	1-227;369-397
+Q8N3I7	DP04117	Bardet-Biedl syndrome 5 protein	Homo sapiens	341	0.2991	135-148;254-341
+P0AG30	DP02127	Transcription termination factor Rho	Escherichia coli (strain K12)	419	0.2076	1-30;355-411
+P50579	DP03594	Methionine aminopeptidase 2	Homo sapiens	478	0.2573	1-109;139-152
+Q08647	DP04175	Multisubstrate pseudouridine synthase 7	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	676	0.2781	1-36;87-201;485-506;662-676
+O75554	DP01531	WW domain-binding protein 4	Homo sapiens	376	0.2686	276-376
+P12272	DP00138	Parathyroid hormone-related protein	Homo sapiens	177	0.5141	37-50;68-144
+O95391	DP03179	Pre-mRNA-splicing factor SLU7	Homo sapiens	586	0.587	1-61;197-264;372-586
+Q7Z3C6	DP01730	Autophagy-related protein 9A	Homo sapiens	839	0.4315	1-35;96-105;523-839
+O43172	DP01751	U4/U6 small nuclear ribonucleoprotein Prp4	Homo sapiens	522	0.3238	1-169
+Q9KMA5	DP01289	Antitoxin HigA-2	Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)	104	0.3462	1-36
+A0A5P8YHT8	DP04425	Exported protein	Yersinia pestis	806	0.2419	21-215
+Q9Z8L4	DP02012	Low calcium response E	Chlamydia pneumoniae	399	0.2782	1-95;384-399
+Q9CXW3	DP00226	Calcyclin-binding protein	Mus musculus	229	0.3581	48-77;178-229
+P04004	DP02913	Vitronectin	Homo sapiens	478	0.272	1-130
+A0ZWU1	DP01791	Ell1-associated factor 1	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	251	0.3745	158-251
+O94687	DP02421	RNA-induced transcriptional silencing complex protein tas3	Schizosaccharomyces pombe (strain 972 / ATCC 24843)	549	0.612	117-452
+Q96RK4	DP04115	Bardet-Biedl syndrome 4 protein	Homo sapiens	519	0.237	1-27;424-519
+P45976	DP00625	Pre-mRNA polyadenylation factor FIP1	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	327	0.3547	80-195
+P80870	DP00809	General stress protein 13	Bacillus subtilis (strain 168)	130	0.3846	81-130
+C6ECL5	DP02077	Periplasmic chaperone Spy	Escherichia coli (strain B / BL21-DE3)	161	0.2919	24-52;144-161
+Q5A3P6	DP02500	Serine/threonine-protein kinase PKH2	Candida albicans (strain SC5314 / ATCC MYA-2876)	947	0.6917	1-232;522-944
+P27088	DP00091	DNA repair protein complementing XP-A cells homolog	Xenopus laevis	267	0.5655	1-84;199-265
+P06899	DP01158	Histone H2B type 1-J	Homo sapiens	126	0.3016	1-38
+P04150	DP00030	Glucocorticoid receptor	Homo sapiens	777	0.6667	1-518
+Q84ZX5	DP00807	Major pollen allergen Art v 1	Artemisia vulgaris	132	0.3939	81-132
+O43516	DP01172	WAS/WASL-interacting protein family member 1	Homo sapiens	503	0.3917	2-101;407-503
+P01139	DP00836	Beta-nerve growth factor	Mus musculus	241	0.4564	19-128
+Q8CGN5	DP04406	Perilipin-1	Mus musculus	517	0.2166	406-517
+O50835	DP01047	Fibronectin-binding protein BBK32	Borrelia burgdorferi (strain ATCC 35210 / B31 / CIP 102532 / DSM 4680)	354	0.4237	56-205
+P19836	DP02118	Choline-phosphate cytidylyltransferase A	Rattus norvegicus	367	0.5995	1-69;217-367
+Q05919	DP03718	Vacuolar protein sorting-associated protein 38	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	439	0.2141	1-19;91-110;152-183;322-344
+P74518	DP02105	Ribosome hibernation promotion factor	Synechocystis sp. (strain PCC 6803 / Kazusa)	191	0.4817	100-191
+P02655	DP01883	Apolipoprotein C-II	Homo sapiens	101	0.2574	40-65
+P17931	DP01332	Galectin-3	Homo sapiens	250	0.46	1-115
+Q15910	DP01817	Histone-lysine N-methyltransferase EZH2	Homo sapiens	746	0.2493	1-10;183-210;340-435;480-514;730-746
+Q9NYB9	DP02386	Abl interactor 2	Homo sapiens	513	0.6979	156-513
+P13647	DP02606	Keratin, type II cytoskeletal 5	Homo sapiens	590	0.5288	1-167;350-381;478-590
+Q64364	DP00335	Tumor suppressor ARF	Mus musculus	169	0.2189	1-37
+P08621	DP02171	U1 small nuclear ribonucleoprotein 70 kDa	Homo sapiens	437	0.6568	1-33;184-437
+Q18235	DP03049	Securin-like protein	Caenorhabditis elegans	244	0.6926	1-117;193-244
+A0AAI8ESY0	DP04401	VirB9 protein	Xanthomonas axonopodis pv. citri (strain 306)	255	0.4	154-255
+Q9NZC2	DP04132	Triggering receptor expressed on myeloid cells 2	Homo sapiens	230	0.2696	131-174;189-206
+Q9TU17	DP03933	Gap junction alpha-3 protein	Ovis aries	413	0.569	98-141;223-413
+Q87P35	DP01785	Uncharacterized protein	Vibrio parahaemolyticus serotype O3:K6 (strain RIMD 2210633)	325	0.3846	1-125
+Q00987	DP00334	E3 ubiquitin-protein ligase Mdm2	Homo sapiens	491	0.4521	1-24;210-304;335-437
+P56926	DP02496	Glutamine--tRNA ligase	Deinococcus radiodurans (strain ATCC 13939 / DSM 20539 / JCM 16871 / LMG 4051 / NBRC 15346 / NCIMB 9279 / R1 / VKM B-1422)	852	0.2582	633-852
+Q02629	DP01076	Nucleoporin NUP100/NSP100	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	959	0.6674	1-640
+Q96DE5	DP01455	Anaphase-promoting complex subunit 16	Homo sapiens	110	0.4636	1-51
+P09693	DP00508	T-cell surface glycoprotein CD3 gamma chain	Homo sapiens	182	0.3681	1-23;139-182
+O60870	DP04491	DNA/RNA-binding protein KIN17	Homo sapiens	393	0.402	1-64;180-273
+P47093	DP01401	U6 snRNA-associated Sm-like protein LSm8	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	109	0.3853	68-109
+P46065	DP00840	Guanylyl cyclase-activating protein 1	Bos taurus	205	0.4049	1-18;74-108;119-129;187-205
+Q59471	DP01028	Diol dehydrase beta subunit	Klebsiella oxytoca	224	0.2009	1-45
+P08033	DP01176	Gap junction beta-1 protein	Rattus norvegicus	283	0.2367	217-283
+Q03611	DP02989	Cyclic nucleotide-gated cation channel	Caenorhabditis elegans	733	0.2988	1-105;620-733
+Q99LM3	DP00742	Smoothelin-like protein 1	Mus musculus	459	0.7429	1-341
+Q20010	DP03941	Spindle assembly abnormal protein 5	Caenorhabditis elegans	404	0.6361	2-122;269-404
+O82089	DP04330	Copper transport protein CCH	Arabidopsis thaliana	121	0.4132	72-121
+Q49ZM2	DP00848	Putative secretory antigen	Staphylococcus saprophyticus subsp. saprophyticus (strain ATCC 15305 / DSM 20229 / NCIMB 8711 / NCTC 7292 / S-41)	155	0.3161	1-49
+S8F2K7	DP03747	Serine/threonine specific protein phosphatase	Toxoplasma gondii (strain ATCC 50611 / Me49)	523	0.4054	66-175;218-254;318-344;388-413;512-523
+P21374	DP01593	Pre-mRNA-splicing factor ISY1	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	235	0.5957	96-235
+D6PZY5	DP01553	RNA-binding glycine-rich protein	Nicotiana tabacum	156	0.4551	86-156
+Q9LYG9	DP04201	Mechanosensitive ion channel protein 10	Arabidopsis thaliana	734	0.4891	1-165;313-506
+Q9BUR4	DP04173	Telomerase Cajal body protein 1	Homo sapiens	548	0.4161	1-150;199-209;442-452;486-503;511-548
+F2WK69	DP03021	Toxin CdiA	Escherichia coli O157:H7	377	0.2042	88-164
+P12302	DP01351	Oxygen-evolving enhancer protein 2, chloroplastic	Spinacia oleracea	267	0.6292	1-96;171-188
+Q8C6L5	DP04453	Cyclic GMP-AMP synthase	Mus musculus	507	0.288	1-146
+Q05140	DP00225	Clathrin coat assembly protein AP180	Rattus norvegicus	915	0.6219	328-896
+P47813	DP00903	Eukaryotic translation initiation factor 1A, X-chromosomal	Homo sapiens	144	0.3681	1-27;119-144
+Q06696	DP01611	Vacuolar protein-sorting-associated protein 36	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	566	0.6979	1-395
+Q9EU62	DP04427	R. equi VapG protein	Rhodococcus hoagii	172	0.2326	27-66
+P18615	DP02713	Negative elongation factor E	Homo sapiens	380	0.5921	139-363
+P45985	DP01400	Dual specificity mitogen-activated protein kinase kinase 4	Homo sapiens	399	0.2155	1-86
+P12736	DP00944	50S ribosomal protein L32e	Haloarcula marismortui (strain ATCC 43049 / DSM 3752 / JCM 8966 / VKM B-1809)	241	0.3942	1-95
+P02686	DP00236	Myelin basic protein	Homo sapiens	304	0.5625	134-304
+C4M7X2	DP01926	Lysine--tRNA ligase	Entamoeba histolytica	769	0.2432	583-769
+P46670	DP00778	Tubulin-specific chaperone C	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	268	0.209	1-30;220-245
+Q9HZJ8	DP01948	Cell division inhibitor SulA	Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)	161	0.2609	1-42
+P0A6X3	DP01050	RNA-binding protein Hfq	Escherichia coli (strain K12)	102	0.2745	75-102
+P53330	DP01392	Regulator of Ty1 transposition protein 102	Saccharomyces cerevisiae (strain ATCC 204508 / S288c)	157	0.5478	35-53;91-157
