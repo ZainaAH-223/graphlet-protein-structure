@@ -43,6 +43,8 @@ evaluate = { cmd = "python scripts/evaluate.py", depends-on = ["count-graphlets"
 network-measures = { cmd = "python scripts/network_measures.py", depends-on = ["build-networks"] }
 length-sensitivity = { cmd = "python scripts/length_sensitivity.py", depends-on = ["evaluate"] }
 select-idp-proteins = { cmd = "python scripts/select_idp_proteins.py", depends-on = ["download"] }
+tmalign-subset = "python scripts/tmalign_subset.py"
+compare-tmalign = "python scripts/compare_tmalign.py"
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
