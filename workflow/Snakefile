@@ -18,6 +18,7 @@ rule all:
         "results/evaluation/results.tsv",
         "results/evaluation/length_sensitivity.tsv",
         "results/tmalign/comparison.tsv",
+        "results/figures",
 
 
 # ---- data and tools
@@ -126,3 +127,13 @@ rule compare_tmalign:
         FEATURES,
     output: "results/tmalign/comparison.tsv", "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv"
     shell: "python scripts/compare_tmalign.py"
+
+# ---- figures for the report and slides
+rule make_figures:
+    input:
+        "scripts/make_figures.py",
+        "results/evaluation/results.tsv",
+        "results/evaluation/length_sensitivity.tsv",
+        "results/tmalign/comparison.tsv",
+    output: directory("results/figures")
+    shell: "python scripts/make_figures.py"
