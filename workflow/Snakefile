@@ -150,3 +150,21 @@ rule report:
         "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv",
     output: "reports/report.html", "reports/report.pdf"
     shell: "quarto render reports/report.qmd --to html && quarto render reports/report.qmd --to typst"
+
+# ---- extension: intrinsic disorder (DisProt + AlphaFold models)
+# Not in rule all yet; run with:  pixi run snakemake --cores all extension
+rule extension:
+    input: "results/extension/proteins.tsv"
+
+rule select_idp_proteins:
+    # queries the AlphaFold DB API; model URL, version and sha256 are recorded
+    input: "scripts/select_idp_proteins.py", "data/raw/disprot/disprot_2026_06_consensus.json"
+    output: "metadata/idp_proteins.tsv", "metadata/alphafold_models.tsv", directory("data/raw/alphafold")
+    shell: "python scripts/select_idp_proteins.py"
+
+rule extension_residues:
+    input:
+        "scripts/extension_residues.py", "scripts/psn.py", "tools/orca/orca",
+        "metadata/idp_proteins.tsv", "data/raw/alphafold",
+    output: directory("data/processed/extension"), "results/extension/proteins.tsv"
+    shell: "python scripts/extension_residues.py"

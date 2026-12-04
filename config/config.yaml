@@ -43,7 +43,9 @@ extension:
   min_disorder: 0.2           # DisProt disorder content: "mixed" proteins with ordered + disordered parts
   max_disorder: 0.8
   n_proteins: 150             # seeded random sample
-  
+  plddt_ordered: 70           # pLDDT > 70 = confident/ordered (Jumper et al. 2021; Tunyasuvunakool et al. 2021)
+  plddt_disordered: 50        # pLDDT < 50 = likely disordered (same sources); 50-70 = uncertain
+  foldindex_window: 51        # FoldIndex window (Prilusky et al. 2005 default) 
 tmalign:
   per_fold: 10 #first 10 per fold from domains.tsv
   normalise: shorter
