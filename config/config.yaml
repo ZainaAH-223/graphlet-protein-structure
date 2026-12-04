@@ -45,7 +45,11 @@ extension:
   n_proteins: 150             # seeded random sample
   plddt_ordered: 70           # pLDDT > 70 = confident/ordered (Jumper et al. 2021; Tunyasuvunakool et al. 2021)
   plddt_disordered: 50        # pLDDT < 50 = likely disordered (same sources); 50-70 = uncertain
-  foldindex_window: 51        # FoldIndex window (Prilusky et al. 2005 default) 
+  foldindex_window: 51        # FoldIndex window (Prilusky et al. 2005 default)
+  window: 25                  # residues; features averaged along the sequence (AlphaFold-disorder default)
+  cv_folds: 5                 # cross-validation with whole proteins held out
+  bootstrap: 1000             # resamples of proteins for 95% CIs
+  degree_bin_min: 300         # degree control: skip degrees with fewer residues (own choice)
 tmalign:
   per_fold: 10 #first 10 per fold from domains.tsv
   normalise: shorter

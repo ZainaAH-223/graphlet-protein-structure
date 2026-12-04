@@ -154,7 +154,7 @@ rule report:
 # ---- extension: intrinsic disorder (DisProt + AlphaFold models)
 # Not in rule all yet; run with:  pixi run snakemake --cores all extension
 rule extension:
-    input: "results/extension/proteins.tsv"
+    input: "results/extension/predictors.tsv"
 
 rule select_idp_proteins:
     # queries the AlphaFold DB API; model URL, version and sha256 are recorded
@@ -168,3 +168,13 @@ rule extension_residues:
         "metadata/idp_proteins.tsv", "data/raw/alphafold",
     output: directory("data/processed/extension"), "results/extension/proteins.tsv"
     shell: "python scripts/extension_residues.py"
+
+rule extension_analysis:
+    input: "scripts/extension_analysis.py", "metadata/idp_proteins.tsv", "data/processed/extension"
+    output:
+        "results/extension/predictors.tsv", "results/extension/differences.tsv",
+        "results/extension/cond_folded.tsv", "results/extension/coefficients.tsv",
+        "results/extension/degree_control.tsv", "results/extension/degree_profiles.tsv",
+        "results/extension/fig_ext_predictors.png", "results/extension/fig_ext_cond_folded.png",
+        "results/extension/fig_ext_degree_control.png",
+    shell: "python scripts/extension_analysis.py"
