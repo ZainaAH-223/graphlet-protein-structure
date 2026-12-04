@@ -43,3 +43,8 @@ extension:
   min_disorder: 0.2           # DisProt disorder content: "mixed" proteins with ordered + disordered parts
   max_disorder: 0.8
   n_proteins: 150             # seeded random sample
+  
+tmalign:
+  per_fold: 10 #first 10 per fold from domains.tsv
+  normalise: shorter
+  jobs: null

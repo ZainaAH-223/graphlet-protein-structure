@@ -28,7 +28,7 @@ snakemake = ">=9.24.0,<10"
 check = { cmd = "python --version && quarto --version", description = "Check that the tools work" }
 # `reproduce` must rebuild every result from the raw data with one command.
 # The lessons replace this placeholder with real steps.
-reproduce = { depends-on = ["test-pipeline", "build-networks"], description = "Rebuild all results from raw data" }
+reproduce = { cmd = "snakemake --cores all", description = "Rebuild all results from raw data" }
 download = { cmd = "python scripts/download.py", description = "Download raw data listed in metadata/sources.tsv" }
 setup-orca = { cmd = "python scripts/setup_orca.py", description = "Download, compile and self-test ORCA (pinned commit)" }
 test-pipeline = { cmd = "python scripts/test_pipeline.py", depends-on = ["download", "setup-orca"] }
@@ -43,6 +43,8 @@ evaluate = { cmd = "python scripts/evaluate.py", depends-on = ["count-graphlets"
 network-measures = { cmd = "python scripts/network_measures.py", depends-on = ["build-networks"] }
 length-sensitivity = { cmd = "python scripts/length_sensitivity.py", depends-on = ["evaluate"] }
 select-idp-proteins = { cmd = "python scripts/select_idp_proteins.py", depends-on = ["download"] }
+tmalign-subset = "python scripts/tmalign_subset.py"
+compare-tmalign = "python scripts/compare_tmalign.py"
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
