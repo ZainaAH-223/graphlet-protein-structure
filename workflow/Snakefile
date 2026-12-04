@@ -19,6 +19,9 @@ rule all:
         "results/evaluation/length_sensitivity.tsv",
         "results/tmalign/comparison.tsv",
         "results/figures",
+        "reports/report.html",
+        "reports/report.pdf",
+
 
 
 # ---- data and tools
@@ -137,3 +140,13 @@ rule make_figures:
         "results/tmalign/comparison.tsv",
     output: directory("results/figures")
     shell: "python scripts/make_figures.py"
+
+# ---- report (HTML for the demo, PDF for submission)
+rule report:
+    input:
+        "reports/report.qmd", "reports/references.bib", "_quarto.yml", "results/figures",
+        "results/networks/network_summary.tsv", "metadata/domains_rejected.tsv",
+        "results/evaluation/length_sensitivity.tsv",
+        "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv",
+    output: "reports/report.html", "reports/report.pdf"
+    shell: "quarto render reports/report.qmd --to html && quarto render reports/report.qmd --to typst"
