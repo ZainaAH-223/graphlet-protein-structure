@@ -36,3 +36,4 @@ Thumbs.db
 
 # Compiled external tools (rebuilt by `pixi run setup-orca`)
 tools/
+scripts/slide_figures.py

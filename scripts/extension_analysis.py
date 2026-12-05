@@ -10,7 +10,8 @@ Writes: results/extension/
   coefficients.tsv   standardised logistic-regression weights of the degree + GDV model
   degree_control.tsv AUROC of graphlet shape among residues with the same degree (95% CIs)
   degree_profiles.tsv  orbit proportions, disordered minus ordered, at each degree
-  fig_ext_predictors.png, fig_ext_cond_folded.png, fig_ext_degree_control.png
+  fig_ext_predictors.png, fig_ext_cond_folded.png, fig_ext_degree_control.png (journal style,
+                     scripts/figstyle.py)
 
 Design (CAID-style evaluation; Necci et al. 2021):
   reference   DisProt disordered residues = positive, all other residues = negative
@@ -46,6 +47,12 @@ from sklearn.metrics import average_precision_score, precision_recall_curve, roc
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from matplotlib.patches import Patch
+
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from figstyle import (BLUE, DARKGREY, GREY, LIGHTBLUE, LIGHTGREY, bars,  # noqa: E402
+                      bottom_legend, letter, random_handle, random_line, save, setup)
 
 full = yaml.safe_load(open("config/config.yaml"))
 cfg = full["extension"]
@@ -209,93 +216,78 @@ write("coefficients.tsv", coef)
 write("degree_control.tsv", dc)
 write("degree_profiles.tsv", prof)
 
-# ---- figures
-COLOR = {"FoldIndex": "#257de0", "1 - pLDDT": "#f47230", "Degree": "#00b894",
-         "GDV only": "#f2a600", "Degree + GDV": "#ee7fac", "pLDDT + GDV": "#008a17"}
-plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#e5e5e5",
-                     "axes.axisbelow": True, "savefig.dpi": 200, "savefig.bbox": "tight"})
-fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-for ax, n, title in zip(axes, ["auroc", "aupr"], ["AUROC", "AUPR"]):
-    pr = [r for r in rows if r["predictor"] != "random"]
-    x = range(len(pr))
-    v = [r[n] for r in pr]
-    err = [[r[n] - r[f"{n}_lo"] for r in pr], [r[f"{n}_hi"] - r[n] for r in pr]]
-    ax.bar(x, v, yerr=err, capsize=3, color=[COLOR[r["predictor"]] for r in pr],
-           edgecolor="white", linewidth=1.5, error_kw={"elinewidth": 1, "ecolor": "#666666"})
-    for i, val in enumerate(v):
-        ax.annotate(f"{val:.3f}", (i, err[1][i] + val), xytext=(0, 2),
-                    textcoords="offset points", ha="center", fontsize=8)
-    base = 0.5 if n == "auroc" else float(y.mean())
-    ax.axhline(base, color="#666666", linestyle="--", linewidth=1)
-    ax.annotate("random", (1, base), xycoords=("axes fraction", "data"), xytext=(2, 0),
-                textcoords="offset points", va="center", fontsize=8, color="#666666")
-    ax.set_xticks(list(x), [r["predictor"].replace(" + ", "\n+ ") for r in pr], fontsize=8)
-    ax.set_title(f"{title} vs DisProt (95% CI over proteins)", fontsize=10)
-    ax.set_ylim(0, 1)
-fig.suptitle(f"Recognising DisProt-disordered residues in AlphaFold contact networks "
-             f"({len(acc)} proteins, {len(y):,} residues)", fontsize=11)
-fig.tight_layout()
-fig.savefig(OUT / "fig_ext_predictors.png")
-plt.close(fig)
+# ---- figures (journal style: scripts/figstyle.py)
+setup(font_size=9)
+EXT_COLOR = {"FoldIndex": LIGHTGREY, "1 - pLDDT": GREY, "Degree": LIGHTBLUE,
+             "GDV only": "#6baed6", "Degree + GDV": BLUE, "pLDDT + GDV": DARKGREY}
+EXT_LABEL = {"FoldIndex": "FoldIndex (sequence)", "1 - pLDDT": "1 − pLDDT (AlphaFold)",
+             "Degree": "Degree (contacts)", "GDV only": "Graphlets only",
+             "Degree + GDV": "Degree + graphlets", "pLDDT + GDV": "pLDDT + graphlets"}
+pr = [r for r in rows if r["predictor"] != "random"]
+fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
+for ax, n, L, ylab in zip(axes, ["auroc", "aupr"], "ab", ["AUROC (95% CI)", "AUPR (95% CI)"]):
+    bars(ax, [r[n] for r in pr], [EXT_COLOR[r["predictor"]] for r in pr], None,
+         [r[f"{n}_lo"] for r in pr], [r[f"{n}_hi"] for r in pr])
+    random_line(ax, 0.5 if n == "auroc" else float(y.mean()))
+    ax.set_ylim(0.4 if n == "auroc" else 0.3, 0.9)
+    ax.set_ylabel(ylab)
+    letter(ax, L, x=-0.2)
+axes[0].set_title("Discrimination")
+axes[1].set_title("Precision–recall")
+fig.tight_layout(w_pad=2)
+bottom_legend(fig, [Patch(facecolor=EXT_COLOR[k], edgecolor="black", linewidth=0.6,
+                          label=EXT_LABEL[k]) for k in EXT_COLOR] + [random_handle("random")],
+              ncol=4)
+save(fig, OUT / "fig_ext_predictors.png")
 
-fig, ax = plt.subplots(figsize=(10, 4))
-gn = list(groups3)
-gcol = ["#b3b3b3", "#6a4ce2", "#4d4d4d"]
-width = 0.26
+fig, ax = plt.subplots(figsize=(6.6, 2.6))
+gcol = [LIGHTGREY, BLUE, DARKGREY]
+width = 0.24
 for j, (gname, mask) in enumerate(groups3.items()):
-    data = [pct[k][mask] for k in scores]
     pos = [i + (j - 1) * width for i in range(len(scores))]
-    bp = ax.boxplot(data, positions=pos, widths=width * 0.85, showfliers=False,
-                    patch_artist=True, medianprops={"color": "white", "linewidth": 1.5})
-    for b in bp["boxes"]:
-        b.set(facecolor=gcol[j], edgecolor="white")
-    ax.plot([], [], color=gcol[j], linewidth=8, label=f"{gname}  (n = {int(mask.sum()):,})")
-ax.set_xticks(range(len(scores)), [k.replace(" + ", "\n+ ") for k in scores], fontsize=8)
-ax.set_ylabel("predicted disorder (percentile)")
+    bp = ax.boxplot([pct[k][mask] for k in scores], positions=pos, widths=width * 0.8,
+                    showfliers=False, patch_artist=True,
+                    medianprops={"color": "white" if j else "black", "linewidth": 1},
+                    boxprops={"linewidth": 0.6}, whiskerprops={"linewidth": 0.6},
+                    capprops={"linewidth": 0.6})
+    for box in bp["boxes"]:
+        box.set(facecolor=gcol[j], edgecolor="black")
+ax.set_xticks(range(len(scores)), [EXT_LABEL[k].replace(" (", "\n(") for k in scores])
+ax.tick_params(axis="x", labelsize=7)
+ax.set_ylabel("Predicted disorder\n(percentile)")
 ax.set_ylim(0, 1)
-ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8, frameon=False)
-ax.set_title("Where do conditionally folded residues sit? (Alderson et al. 2023)", fontsize=10)
 fig.tight_layout()
-fig.savefig(OUT / "fig_ext_cond_folded.png")
-plt.close(fig)
+bottom_legend(fig, [Patch(facecolor=c, edgecolor="black", linewidth=0.6,
+                          label=f"{g} (n = {int(m.sum()):,})")
+                    for c, (g, m) in zip(gcol, groups3.items())], ncol=1, y=-0.0)
+save(fig, OUT / "fig_ext_cond_folded.png")
 
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.2), gridspec_kw={"width_ratios": [1, 1.4]})
-x = range(len(dc))
-v = [r["auroc_shape"] for r in dc]
-err = [[r["auroc_shape"] - r["auroc_lo"] for r in dc], [r["auroc_hi"] - r["auroc_shape"] for r in dc]]
-a1.bar(x, v, yerr=err, capsize=3, color="#ee7fac", edgecolor="white", linewidth=1.5,
-       error_kw={"elinewidth": 1, "ecolor": "#666666"})
-for i, r in enumerate(dc):
-    a1.annotate(f"{r['auroc_shape']:.2f}", (i, r["auroc_hi"]), xytext=(0, 2),
-                textcoords="offset points", ha="center", fontsize=8)
-a1.axhline(0.5, color="#666666", linestyle="--", linewidth=1)
-a1.annotate("random", (1, 0.5), xycoords=("axes fraction", "data"), xytext=(2, 0),
-            textcoords="offset points", va="center", fontsize=8, color="#666666")
-a1.set_xticks(list(x), [f"{r['degree']}\n{r['residues']:,}\n{r['frac_disordered']:.0%}" for r in dc],
-              fontsize=7.5)
-a1.set_xlabel("degree  /  residues  /  % DisProt-disordered", fontsize=8)
-a1.set_ylabel("AUROC of graphlet shape")
-a1.set_ylim(0, 1)
-a1.set_title("Same number of contacts: does the wiring differ?", fontsize=10)
-from matplotlib.colors import LinearSegmentedColormap
-cmap = LinearSegmentedColormap.from_list("div", ["#257de0", "#e5e5e5", "#f47230"])
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.8), gridspec_kw={"width_ratios": [1, 1.35]})
+lo = [r["auroc_lo"] for r in dc]
+bars(a1, [r["auroc_shape"] for r in dc], [BLUE if l > 0.5 else LIGHTGREY for l in lo],
+     [str(r["degree"]) for r in dc], lo, [r["auroc_hi"] for r in dc])
+random_line(a1, 0.5)
+a1.set_ylim(0.3, 0.9)
+a1.set_xlabel("Number of contacts (degree)")
+a1.set_ylabel("AUROC of graphlet shape\n(95% CI)")
+a1.set_title("Disordered vs ordered at equal degree")
+letter(a1, "a", x=-0.24)
 M = np.array([[r[f"o{i}"] for i in range(1, 15)] for r in prof])
 lim = np.abs(M).max()
-im = a2.imshow(M, cmap=cmap, vmin=-lim, vmax=lim, aspect="auto")
-a2.set_yticks(range(len(prof)), [str(r["degree"]) for r in prof], fontsize=8)
-a2.set_ylabel("degree")
-a2.set_xticks(range(14), ORBIT_NAME[1:], rotation=45, ha="right", fontsize=8)
-a2.grid(False)
-for i in range(M.shape[0]):
-    for j in range(M.shape[1]):
-        if abs(M[i, j]) >= 1:
-            a2.text(j, i, f"{M[i, j]:+.1f}", ha="center", va="center", fontsize=6.5, color="#191919")
-fig.colorbar(im, ax=a2, label="disordered − ordered (percentage points)")
-a2.set_title("Orbit proportions: disordered minus ordered residues", fontsize=10)
-fig.tight_layout()
-fig.savefig(OUT / "fig_ext_degree_control.png")
-plt.close(fig)
+im = a2.imshow(M, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto")
+a2.set_yticks(range(len(prof)), [str(r["degree"]) for r in prof])
+a2.set_ylabel("Degree")
+a2.set_xticks(range(14), ORBIT_NAME[1:], rotation=50, ha="right", fontsize=7)
+a2.tick_params(axis="y", labelsize=7)
+for side in a2.spines.values():
+    side.set_visible(True)
+cb = fig.colorbar(im, ax=a2, fraction=0.04, pad=0.02)
+cb.set_label("Disordered − ordered\n(percentage points)", fontsize=7)
+cb.ax.tick_params(labelsize=7)
+a2.set_title("Orbit proportions")
+letter(a2, "b", x=-0.16)
+fig.tight_layout(w_pad=1.5)
+save(fig, OUT / "fig_ext_degree_control.png")
 
 # ---- summary
 print(f"\n{'predictor':<16}{'AUROC':>16}{'AUPR':>16}{'F-max':>8}   (random AUPR {y.mean():.3f})")

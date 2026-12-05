@@ -126,15 +126,15 @@ rule tmalign_subset:
 rule compare_tmalign:
     input:
         "scripts/compare_tmalign.py", "scripts/evaluation_lib.py",
-        "results/tmalign/subset.tsv", "results/tmalign/pairs.tsv", "results/evaluation/results.tsv",
+        "results/tmalign/subset.tsv", "results/tmalign/pairs.tsv",
         FEATURES,
-    output: "results/tmalign/comparison.tsv", "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv"
+    output: "results/tmalign/comparison.tsv", "results/tmalign/difference.tsv", "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv"
     shell: "python scripts/compare_tmalign.py"
 
 # ---- figures for the report and slides
 rule make_figures:
     input:
-        "scripts/make_figures.py",
+        "scripts/make_figures.py", "scripts/figstyle.py",
         "results/evaluation/results.tsv",
         "results/evaluation/length_sensitivity.tsv",
         "results/tmalign/comparison.tsv",
@@ -170,7 +170,7 @@ rule extension_residues:
     shell: "python scripts/extension_residues.py"
 
 rule extension_analysis:
-    input: "scripts/extension_analysis.py", "metadata/idp_proteins.tsv", "data/processed/extension"
+    input: "scripts/extension_analysis.py", "scripts/figstyle.py", "metadata/idp_proteins.tsv", "data/processed/extension"
     output:
         "results/extension/predictors.tsv", "results/extension/differences.tsv",
         "results/extension/cond_folded.tsv", "results/extension/coefficients.tsv",

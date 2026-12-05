@@ -35,6 +35,7 @@ evaluation:
   pca_min_components: 2       # r >= 2 (Faisal et al. 2017)
   pca_scale: [false, true]    # first = main analysis (centre only, prcomp default as Newaz et al. 2020); true = robustness check
   length_match: 10            # length-matched pairs: |Δ residues| <= 10 (own setting; GRAFENE's equal-size sets as a pair filter)
+  main_K: 6                   # one long-range K for every figure and table (middle of the K = 4-10 plateau; own choice)
 
 extension:
   disprot: data/raw/disprot/disprot_2026_06_consensus.json   # DisProt release 2026_06, consensus
