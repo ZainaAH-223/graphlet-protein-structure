@@ -177,7 +177,7 @@ by the shorter domain, distance = 1 − TM-score. -->
 
 ## Which features recover CATH similarity (RQ1, RQ2)
 
-![AUPR of each feature set over all `{python} main[0]["n_domains"]` domains at `{python} f"{MAIN:g}"` Å; ordered sets at long-range K = `{python} K`. Dashed line: random (fraction of positive pairs).](../results/figures/fig1_feature_sets.png){#fig-sets}
+![AUPR of each feature set over all `{python} main[0]["n_domains"]` domains at `{python} f"{MAIN:g}"` Å; ordered sets at long-range K = `{python} K`. Dashed line: random (fraction of positive pairs).](../results/figures/fig1_feature_sets.png){#fig-sets fig-alt="Bar charts of AUPR for four feature sets at CATH class and topology level, with a dashed line for random; normalised ordered graphlets have the highest bars at both levels."}
 
 ```{python}
 #| label: tbl-sets
@@ -201,7 +201,7 @@ are best at every level; fold AUPR {python} nb["fold"]["aupr"] vs random
 
 ## Long-range K
 
-![AUPR vs long-range K for the ordered graphlet sets.](../results/figures/fig2_long_range_K.png){#fig-K}
+![AUPR vs long-range K for the ordered graphlet sets.](../results/figures/fig2_long_range_K.png){#fig-K fig-alt="Line chart of topology AUPR against long-range K for raw and normalised ordered graphlets; the normalised curve peaks near K = 5 to 6 and then declines, while the raw curve stays low."}
 
 <!-- TODO (Zaina): fold recognition peaks at K = 4–10 and drops for K >= 20. Interpretation:
 K >= 4–5 removes local helical contacts (i→i+3, i→i+4) and keeps tertiary contacts.
@@ -209,11 +209,11 @@ Agrees with the GRAFENE correction (K >= 2 better than K = 1). -->
 
 ## Sensitivity to the contact cutoff
 
-![AUPR vs Cα contact cutoff on the `{python} sweep_n` domains that pass the network filters at every cutoff.](../results/figures/fig3_cutoff.png){#fig-cutoff}
+![AUPR vs Cα contact cutoff on the `{python} sweep_n` domains that pass the network filters at every cutoff.](../results/figures/fig3_cutoff.png){#fig-cutoff fig-alt="Line chart of AUPR against the C-alpha contact cutoff from 6 to 10 angstrom for each feature set."}
 
 ## Sensitivity to protein length
 
-![Left: Spearman correlation between each distance and the difference in length. Right: fold AUPR relative to random over all pairs and over length-matched pairs only (|Δ length| ≤ `{python} ev["length_match"]` residues).](../results/figures/fig4_length.png){#fig-length}
+![Left: Spearman correlation between each distance and the difference in length. Right: fold AUPR relative to random over all pairs and over length-matched pairs only (|Δ length| ≤ `{python} ev["length_match"]` residues).](../results/figures/fig4_length.png){#fig-length fig-alt="Left: bar chart of the correlation between feature distance and length difference, lowest for normalised ordered graphlets. Right: topology AUPR relative to random over all pairs and over length-matched pairs."}
 
 <!-- TODO (Zaina): raw graphlet counts mostly track size (ρ ≈ 0.71); normalisation removes
 this (ρ ≈ {python} ls[("fold","NormOrderedGraphlet-3-4")]["spearman_vs_dlen"]), and
@@ -221,7 +221,7 @@ normalised ordered graphlets still recognise folds on length-matched pairs. -->
 
 ## Comparison with TM-align
 
-![Graphlets (K = `{python} K`) and TM-align on the same `{python} f"{int(rt['pairs']):,}"` pairs; error bars: 95% CI from bootstrapping domains.](../results/figures/fig5_tmalign.png){#fig-tmalign}
+![Graphlets (K = `{python} K`) and TM-align on the same `{python} f"{int(rt['pairs']):,}"` pairs; error bars: 95% CI from bootstrapping domains.](../results/figures/fig5_tmalign.png){#fig-tmalign fig-alt="Bar charts with 95% confidence intervals comparing normalised ordered graphlets and TM-align; similar at class level, TM-align higher at topology level."}
 
 ```{python}
 #| label: tbl-tmalign
@@ -246,16 +246,20 @@ so it grows with the number of proteins, not pairs). -->
 
 # Discussion
 
+*To be written for the final report (14 December).*
+
 <!-- TODO (Zaina), ~1 page. Rubric: critical discussion (part of 2 points), interpretation (3).
 - RQ1: substantial fold information survives (well above random, also without homology),
   but much less than with alignment (TM-align fold AUPR far higher).
 - RQ2: residue order is essential: unordered graphlets ≈ simple statistics ≈ length.
-- Class level: graphlets beat TM-align (composition of helices/strands vs global shape).
+- Class level: no difference from TM-align at fixed K (difference CI includes 0).
 - Use case: fast pre-filter before alignment.
 - Limitations: one cutoff definition (Cα only), CATH-40 subset, 3 classes, AUPR on
   imbalanced pairs, PCA fitted on the evaluated set, TM-align only on a subset. -->
 
 # Extension: intrinsic disorder in contact networks
+
+*To be written for the final report (14 December).*
 
 <!-- TODO (Zaina): DisProt 2026_06 + AlphaFold models, pLDDT and FoldIndex labels,
 per-residue graphlets, degree-controlled comparison. -->
@@ -275,9 +279,24 @@ pixi run reproduce
 A GitHub Action runs this on a fresh clone for every push.
 Code: <https://github.com/ZainaAH-223/graphlet-protein-structure>.
 
+```{python}
+#| label: tbl-versions
+#| tbl-cap: "Software versions used to render this report."
+import importlib.metadata as md, platform, re, subprocess
+rows = [("Python", platform.python_version()),
+        ("Quarto", subprocess.run(["quarto", "--version"], capture_output=True, text=True).stdout.strip())]
+for pkg in ["numpy", "pandas", "scikit-learn", "networkx", "biopython", "matplotlib", "tmtools", "snakemake"]:
+    rows.append((pkg, md.version(pkg)))
+orca = re.search(r'COMMIT = "([0-9a-f]+)"', open("../scripts/setup_orca.py").read()).group(1)
+rows.append(("ORCA (commit)", orca[:7]))
+table(["Software", "Version"], rows)
+```
+
 # Use of AI tools
 
-<!-- TODO (Zaina): your AI-use statement (from docs/ai-use.md). -->
+I used Claude (Anthropic) as an assistant throughout this project (Nov–Dec 2026): to plan the pipeline and brainstorm the extension, to draft and debug code (Python scripts, Snakemake rules, the Quarto report), and to help with figure design and wording.
+
+I chose the project, the extension and all methods, reviewed and ran every script, checked the outputs (smoke test, reruns, comparison with published results), and made all analysis decisions. All results and interpretations are my own responsibility.
 
 ::: {.content-visible when-format="html"}
 # References {.unnumbered}
