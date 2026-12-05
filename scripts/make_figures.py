@@ -1,47 +1,39 @@
-"""Figures for the report and slides, made only from the result tables (no recomputation).
+"""Figures for the report, made only from the result tables (no recomputation).
 
 Run from the project folder:  pixi run make-figures   (Snakemake rule: make_figures)
 Reads:  results/evaluation/{results,length_sensitivity}.tsv, results/tmalign/comparison.tsv
 Writes: results/figures/
-  fig1_feature_sets.png  AUPR of each feature set at class / fold / fold without homology
+  fig1_feature_sets.png  AUPR of each feature set at class / topology / topology without homology
   fig2_long_range_K.png  AUPR of the ordered graphlet sets vs long-range K
   fig3_cutoff.png        AUPR vs Cα contact cutoff (sweep set: domains passing at every cutoff)
   fig4_length.png        length sensitivity: correlation with |Δ length|; length-matched pairs
-  fig5_tmalign.png       graphlets vs TM-align on the same subset of pairs
-All panels use the main PCA setting (first value of evaluation.pca_scale).
+  fig5_tmalign.png       graphlets vs TM-align on the same subset of pairs (95% CIs)
+Main PCA setting (first value of evaluation.pca_scale); ordered sets at the fixed long-range K
+(evaluation.main_K) except in fig 2, which shows every K, and fig 4, which uses each set's
+best K from length_sensitivity.py. Style: scripts/figstyle.py.
 """
 import csv
+import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import yaml
+
+sys.path.insert(0, str(Path(__file__).parent))
+from figstyle import (BLACK, BLUE, FEATURE_SETS, LEVEL_TITLE, LIGHTBLUE,  # noqa: E402
+                      RANDOM_STYLE, SET_COLOR, SET_LABEL, bars, bottom_legend, letter,
+                      random_handle, random_line, save, set_handles, setup)
+from matplotlib.lines import Line2D  # noqa: E402
 
 cfg = yaml.safe_load(open("config/config.yaml"))
 ev = cfg["evaluation"]
 MAIN = float(cfg["network"]["cutoff"])
+K = ev["main_K"]
 SCALE = str((ev["pca_scale"] if isinstance(ev["pca_scale"], list) else [ev["pca_scale"]])[0])
 OUT = Path("results/figures")
 OUT.mkdir(parents=True, exist_ok=True)
-
-# Feature sets in a fixed order; each keeps the same colour in every figure
-SETS = ["Existing-all", "Graphlet-3-4", "NormGraphlet-3-4", "OrderedGraphlet-3-4",
-        "NormOrderedGraphlet-3-4", "TM-align"]
-LABEL = {"Existing-all": "Network\nstatistics", "Graphlet-3-4": "Graphlets",
-         "NormGraphlet-3-4": "Norm.\ngraphlets", "OrderedGraphlet-3-4": "Ordered\ngraphlets",
-         "NormOrderedGraphlet-3-4": "Norm.\nordered\ngraphlets", "TM-align": "TM-align"}
-COLOR = dict(zip(SETS, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]))
-LEVELS = [("class", "CATH class"), ("fold", "CATH fold (topology)"),
-          ("fold_nohomology", "Fold, no homology\n(different superfamily)")]
-TEXT, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
-
-plt.rcParams.update({
-    "font.size": 10, "axes.edgecolor": MUTED, "axes.labelcolor": TEXT, "text.color": TEXT,
-    "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False,
-    "axes.spines.right": False, "axes.grid": True, "axes.grid.axis": "y",
-    "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
-    "legend.frameon": False, "savefig.dpi": 200, "savefig.bbox": "tight"})
+LEVELS = ["class", "fold", "fold_nohomology"]
+setup(font_size=9)
 
 
 def read_tsv(path):
@@ -49,151 +41,133 @@ def read_tsv(path):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
-def save(fig, name):
-    fig.savefig(OUT / name)
-    plt.close(fig)
-    print(f"  {OUT / name}")
-
-
-def random_line(ax, y, label=True):
-    ax.axhline(y, color=MUTED, linestyle="--", linewidth=1)
-    if label:
-        ax.annotate("random", (1, y), xycoords=("axes fraction", "data"), xytext=(2, 0),
-                    textcoords="offset points", va="center", fontsize=8, color=MUTED)
-
-
-def bar_panel(ax, values, random, title):
-    """One bar per method, value printed above each bar, random baseline dashed."""
-    names = [m for m in SETS if m in values]
-    x = range(len(names))
-    bars = ax.bar(x, [values[m][0] for m in names], color=[COLOR[m] for m in names],
-                  width=0.75, edgecolor="white", linewidth=1.5)
-    for b, m in zip(bars, names):
-        k = values[m][1]
-        ax.annotate(f"{b.get_height():.3f}" + (f"\nK={k}" if k else ""),
-                    (b.get_x() + b.get_width() / 2, b.get_height()), xytext=(0, 2),
-                    textcoords="offset points", ha="center", va="bottom", fontsize=7.5)
-    random_line(ax, random)
-    ax.set_xticks(list(x), [LABEL[m] for m in names], fontsize=7.5)
-    ax.set_title(title, fontsize=10)
-    ax.set_ylim(0, max(values[m][0] for m in names) * 1.25)
+def k_of(name):
+    return str(K) if name.startswith(("Ordered", "NormOrdered")) else ""
 
 
 rows = read_tsv("results/evaluation/results.tsv")
 main = [r for r in rows if r["dataset"] == "main" and float(r["cutoff"]) == MAIN
         and r["pca_scale"] == SCALE]
+sweep = [r for r in rows if r["dataset"] == "sweep" and r["pca_scale"] == SCALE]
 
-# ---- Fig 1: feature sets (main set, best K for ordered sets)
-fig, axes = plt.subplots(1, 3, figsize=(13, 4))
-for ax, (level, title) in zip(axes, LEVELS):
-    lv = [r for r in main if r["level"] == level]
-    vals = {}
-    for name in SETS[:-1]:
-        best = max((r for r in lv if r["feature_set"] == name), key=lambda r: float(r["aupr"]))
-        vals[name] = (float(best["aupr"]), best["K"])
-    bar_panel(ax, vals, float(lv[0]["random_aupr"]), title)
-axes[0].set_ylabel("AUPR (all domain pairs)")
-fig.suptitle(f"How well each feature set recovers CATH similarity "
-             f"({main[0]['n_domains']} domains, Cα {MAIN:g} Å)", fontsize=11)
-fig.tight_layout()
-save(fig, "fig1_feature_sets.png")
+
+def value(table, level, name, cutoff=None):
+    return next(float(r["aupr"]) for r in table if r["level"] == level and r["feature_set"] == name
+                and r["K"] == k_of(name) and (cutoff is None or float(r["cutoff"]) == cutoff))
+
+
+def random_of(table, level):
+    return float(next(r["random_aupr"] for r in table if r["level"] == level))
+
+
+# ---- Fig 1: feature sets
+fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.7))
+for ax, level, L in zip(axes, LEVELS, "abc"):
+    bars(ax, [value(main, level, n) for n in FEATURE_SETS], [SET_COLOR[n] for n in FEATURE_SETS])
+    random_line(ax, random_of(main, level))
+    ax.set_title(LEVEL_TITLE[level])
+    letter(ax, L, x=-0.22)
+axes[0].set_ylabel("AUPR")
+fig.tight_layout(w_pad=1.2)
+bottom_legend(fig, set_handles(FEATURE_SETS) + [random_handle("random")])
+save(fig, OUT / "fig1_feature_sets.png")
 
 # ---- Fig 2: long-range K
-fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
-for ax, (level, title) in zip(axes, LEVELS):
-    lv = [r for r in main if r["level"] == level]
-    for name in ["OrderedGraphlet-3-4", "NormOrderedGraphlet-3-4"]:
-        pts = sorted((int(r["K"]), float(r["aupr"])) for r in lv if r["feature_set"] == name)
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=COLOR[name], linewidth=2,
-                marker="o", markersize=5, label=LABEL[name].replace("\n", " "))
-    random_line(ax, float(lv[0]["random_aupr"]))
-    ax.set_title(title, fontsize=10)
-    ax.set_xlabel("long-range K")
+fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.4))
+for ax, level, L in zip(axes, LEVELS, "abc"):
+    for name, col in [("OrderedGraphlet-3-4", LIGHTBLUE), ("NormOrderedGraphlet-3-4", BLUE)]:
+        pts = sorted((int(r["K"]), float(r["aupr"])) for r in main
+                     if r["level"] == level and r["feature_set"] == name)
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, marker="o",
+                markeredgecolor=BLACK, markeredgewidth=0.4,
+                label=SET_LABEL[name].replace("\n", " "))
+    random_line(ax, random_of(main, level))
+    ax.axvline(K, color=BLACK, linestyle=":", linewidth=0.7)
     ax.set_ylim(bottom=0)
+    ax.set_xlabel("Long-range K")
+    ax.set_title(LEVEL_TITLE[level])
+    letter(ax, L, x=-0.22)
 axes[0].set_ylabel("AUPR")
-axes[-1].legend(loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=8)
-fig.suptitle("Effect of long-range K (only graphlets whose edges all join residues ≥ K apart "
-             "in sequence are counted)", fontsize=11)
-fig.tight_layout()
-save(fig, "fig2_long_range_K.png")
+fig.tight_layout(w_pad=1.2)
+bottom_legend(fig, axes[0].get_legend_handles_labels()[0] + [
+    random_handle("random"), Line2D([], [], color=BLACK, linestyle=":", linewidth=0.7,
+                                    label=f"K = {K} (used throughout)")])
+save(fig, OUT / "fig2_long_range_K.png")
 
-# ---- Fig 3: contact cutoff (sweep set; best K per cutoff for ordered sets)
-sweep = [r for r in rows if r["dataset"] == "sweep" and r["pca_scale"] == SCALE]
+# ---- Fig 3: contact cutoff (sweep set)
 cutoffs = sorted({float(r["cutoff"]) for r in sweep})
-fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
-for ax, (level, title) in zip(axes, LEVELS):
-    for name in SETS[:-1]:
-        y = [max(float(r["aupr"]) for r in sweep if r["level"] == level
-                 and r["feature_set"] == name and float(r["cutoff"]) == c) for c in cutoffs]
-        ax.plot(cutoffs, y, color=COLOR[name], linewidth=2, marker="o", markersize=5,
-                label=LABEL[name].replace("\n", " "))
-    rnd = [r for r in sweep if r["level"] == level][0]["random_aupr"]
-    random_line(ax, float(rnd))
-    ax.axvline(MAIN, color=MUTED, linewidth=0.8, linestyle=":")
-    ax.set_title(title, fontsize=10)
-    ax.set_xlabel("Cα–Cα contact cutoff (Å)")
+fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.4))
+for ax, level, L in zip(axes, LEVELS, "abc"):
+    for name in FEATURE_SETS:
+        ax.plot(cutoffs, [value(sweep, level, name, c) for c in cutoffs], color=SET_COLOR[name],
+                marker="o", markeredgecolor=BLACK, markeredgewidth=0.4,
+                label=SET_LABEL[name].replace("\n", " "))
+    random_line(ax, random_of(sweep, level))
+    ax.axvline(MAIN, color=BLACK, linestyle=":", linewidth=0.7)
     ax.set_ylim(bottom=0)
+    ax.set_xlabel("Cα–Cα contact cutoff (Å)")
+    ax.set_title(LEVEL_TITLE[level])
+    letter(ax, L, x=-0.22)
 axes[0].set_ylabel("AUPR")
-axes[-1].legend(loc="upper left", bbox_to_anchor=(1.02, 1), fontsize=8)
-fig.suptitle(f"Sensitivity to the contact cutoff ({sweep[0]['n_domains']} domains that pass "
-             f"the network filters at every cutoff; dotted line = main cutoff)", fontsize=11)
-fig.tight_layout()
-save(fig, "fig3_cutoff.png")
+fig.tight_layout(w_pad=1.2)
+bottom_legend(fig, axes[0].get_legend_handles_labels()[0] + [
+    random_handle("random"), Line2D([], [], color=BLACK, linestyle=":", linewidth=0.7,
+                                    label=f"main cutoff ({MAIN:g} Å)")], ncol=4)
+save(fig, OUT / "fig3_cutoff.png")
 
-# ---- Fig 4: protein length (fold level)
-ls = [r for r in read_tsv("results/evaluation/length_sensitivity.tsv") if r["level"] == "fold"]
-feat = [r for r in ls if r["feature_set"] != "length only"]
-names = [r["feature_set"] for r in feat]
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4))
-rho = [float(r["spearman_vs_dlen"]) for r in feat]
-bars = a1.bar(range(len(names)), rho, color=[COLOR[n] for n in names], width=0.75,
-              edgecolor="white", linewidth=1.5)
-for b, v in zip(bars, rho):
-    a1.annotate(f"{v:.2f}", (b.get_x() + b.get_width() / 2, v), xytext=(0, 2),
-                textcoords="offset points", ha="center", va="bottom", fontsize=8)
-a1.set_xticks(range(len(names)), [LABEL[n] for n in names], fontsize=7.5)
-a1.set_ylabel("Spearman ρ(distance, |Δ length|)")
+# ---- Fig 4: protein length (topology level)
+MIDGREY_FILL = "#bdbdbd"
+ls = {r["feature_set"]: r for r in read_tsv("results/evaluation/length_sensitivity.tsv")
+      if r["level"] == "fold"}
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.0, 2.7))
+bars(a1, [float(ls[n]["spearman_vs_dlen"]) for n in FEATURE_SETS],
+     [SET_COLOR[n] for n in FEATURE_SETS])
 a1.set_ylim(0, 1)
-a1.set_title("Does the distance just track length difference?", fontsize=10)
-
-lo = [r for r in ls if r["feature_set"] == "length only"][0]
-allx = [float(r["aupr_all"]) / float(r["random_all"]) for r in feat]
-matx = [float(r["aupr_matched"]) / float(r["random_matched"]) for r in feat]
-x = range(len(names))
-a2.bar([i - 0.19 for i in x], allx, width=0.36, color="#b3b3b3", edgecolor="white",
-       linewidth=1.5, label="all pairs")
-a2.bar([i + 0.19 for i in x], matx, width=0.36, color="#4d4d4d", edgecolor="white",
-       linewidth=1.5, label=f"length-matched pairs (|Δ| ≤ {ev['length_match']} residues)")
-for i, (u, v) in enumerate(zip(allx, matx)):
-    a2.annotate(f"{u:.1f}", (i - 0.19, u), xytext=(0, 2), textcoords="offset points",
-                ha="center", va="bottom", fontsize=7.5)
-    a2.annotate(f"{v:.1f}", (i + 0.19, v), xytext=(0, 2), textcoords="offset points",
-                ha="center", va="bottom", fontsize=7.5)
-a2.axhline(1, color=MUTED, linestyle="--", linewidth=1)
-lo_x = float(lo["aupr_all"]) / float(lo["random_all"])
-a2.axhline(lo_x, color=MUTED, linestyle=":", linewidth=1)
-a2.annotate(f"length only ({lo_x:.1f}×)", (1, lo_x), xycoords=("axes fraction", "data"),
-            xytext=(2, 0), textcoords="offset points", va="center", fontsize=8, color=MUTED)
-a2.annotate("random", (1, 1), xycoords=("axes fraction", "data"), xytext=(2, 0),
-            textcoords="offset points", va="center", fontsize=8, color=MUTED)
-a2.set_xticks(list(x), [LABEL[n] for n in names], fontsize=7.5)
-a2.set_ylabel("fold AUPR ÷ random AUPR")
-a2.set_title("Fold recognition when length cannot help", fontsize=10)
-a2.legend(loc="upper left", fontsize=8)
-fig.tight_layout()
-save(fig, "fig4_length.png")
+a1.set_ylabel("Spearman ρ (distance vs\nlength difference)")
+a1.set_title("Distance tracks protein size?")
+letter(a1, "a", x=-0.2)
+x = range(len(FEATURE_SETS))
+allx = [float(ls[n]["aupr_all"]) / float(ls[n]["random_all"]) for n in FEATURE_SETS]
+matx = [float(ls[n]["aupr_matched"]) / float(ls[n]["random_matched"]) for n in FEATURE_SETS]
+a2.bar([i - 0.19 for i in x], allx, width=0.36, color="white", edgecolor=BLACK, linewidth=0.6)
+a2.bar([i + 0.19 for i in x], matx, width=0.36, color=[SET_COLOR[n] for n in FEATURE_SETS],
+       edgecolor=BLACK, linewidth=0.6)
+lo = ls["length only"]
+random_line(a2, 1.0)
+a2.axhline(float(lo["aupr_all"]) / float(lo["random_all"]), color=BLACK, linestyle="-.",
+           linewidth=0.7, zorder=0)
+a2.set_xticks([])
+a2.set_xlim(-0.6, len(FEATURE_SETS) - 0.4)
+a2.set_ylabel("Topology AUPR ÷ random")
+a2.set_title("Topology recognition at matched length")
+a2.legend(handles=[Line2D([], [], marker="s", linestyle="", markerfacecolor="white",
+                          markeredgecolor=BLACK, markersize=7, label="all pairs"),
+                   Line2D([], [], marker="s", linestyle="", markerfacecolor=MIDGREY_FILL,
+                          markeredgecolor=BLACK, markersize=7,
+                          label=f"length-matched (|Δ| ≤ {ev['length_match']} residues)"),
+                   Line2D([], [], color=BLACK, linestyle="-.", linewidth=0.7,
+                          label="length only")], loc="upper left", fontsize=7)
+letter(a2, "b", x=-0.14)
+fig.tight_layout(w_pad=1.5)
+bottom_legend(fig, set_handles(FEATURE_SETS) + [random_handle("random")])
+save(fig, OUT / "fig4_length.png")
 
 # ---- Fig 5: graphlets vs TM-align on the same pairs
-cmp_ = read_tsv("results/tmalign/comparison.tsv")
-fig, axes = plt.subplots(1, 3, figsize=(16, 4.2))
-for ax, (level, title) in zip(axes, LEVELS):
-    lv = [r for r in cmp_ if r["level"] == level]
-    vals = {r["method"]: (float(r["aupr"]), r["K"]) for r in lv}
-    bar_panel(ax, vals, float(lv[0]["random_aupr"]), title)
-axes[0].set_ylabel("AUPR (same domain pairs)")
-fig.suptitle(f"Alignment-free graphlets vs TM-align on a bounded subset "
-             f"({cmp_[0]['n_domains']} domains, {int(cmp_[0]['n_pos']) + int(cmp_[0]['n_neg']):,} pairs)",
-             fontsize=11)
-fig.tight_layout()
-save(fig, "fig5_tmalign.png")
-print("figures done")
+cmp_ = {(r["level"], r["method"]): r for r in read_tsv("results/tmalign/comparison.tsv")}
+methods = ["Existing-all", "NormOrderedGraphlet-3-4", "TM-align"]
+fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.6))
+for ax, level, L in zip(axes, LEVELS, "abc"):
+    r = [cmp_[(level, m)] for m in methods]
+    v = [float(x["aupr"]) for x in r]
+    lo = [float(x["aupr_lo"]) if x.get("aupr_lo") else val for x, val in zip(r, v)]
+    hi = [float(x["aupr_hi"]) if x.get("aupr_hi") else val for x, val in zip(r, v)]
+    bars(ax, v, [SET_COLOR[m] for m in methods], [SET_LABEL[m] for m in methods], lo, hi)
+    ax.tick_params(axis="x", labelsize=7.5)
+    random_line(ax, float(r[0]["random_aupr"]))
+    ax.set_title(LEVEL_TITLE[level])
+    letter(ax, L, x=-0.22)
+axes[0].set_ylabel("AUPR (95% CI)")
+fig.tight_layout(w_pad=1.2)
+bottom_legend(fig, [random_handle("random")], y=-0.08)
+save(fig, OUT / "fig5_tmalign.png")
+print(f"figures -> {OUT}/")

@@ -126,15 +126,15 @@ rule tmalign_subset:
 rule compare_tmalign:
     input:
         "scripts/compare_tmalign.py", "scripts/evaluation_lib.py",
-        "results/tmalign/subset.tsv", "results/tmalign/pairs.tsv", "results/evaluation/results.tsv",
+        "results/tmalign/subset.tsv", "results/tmalign/pairs.tsv",
         FEATURES,
-    output: "results/tmalign/comparison.tsv", "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv"
+    output: "results/tmalign/comparison.tsv", "results/tmalign/difference.tsv", "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv"
     shell: "python scripts/compare_tmalign.py"
 
 # ---- figures for the report and slides
 rule make_figures:
     input:
-        "scripts/make_figures.py",
+        "scripts/make_figures.py", "scripts/figstyle.py",
         "results/evaluation/results.tsv",
         "results/evaluation/length_sensitivity.tsv",
         "results/tmalign/comparison.tsv",
@@ -150,3 +150,31 @@ rule report:
         "results/tmalign/agreement.tsv", "results/tmalign/runtime.tsv",
     output: "reports/report.html", "reports/report.pdf"
     shell: "quarto render reports/report.qmd --to html && quarto render reports/report.qmd --to typst"
+
+# ---- extension: intrinsic disorder (DisProt + AlphaFold models)
+# Not in rule all yet; run with:  pixi run snakemake --cores all extension
+rule extension:
+    input: "results/extension/predictors.tsv"
+
+rule select_idp_proteins:
+    # queries the AlphaFold DB API; model URL, version and sha256 are recorded
+    input: "scripts/select_idp_proteins.py", "data/raw/disprot/disprot_2026_06_consensus.json"
+    output: "metadata/idp_proteins.tsv", "metadata/alphafold_models.tsv", directory("data/raw/alphafold")
+    shell: "python scripts/select_idp_proteins.py"
+
+rule extension_residues:
+    input:
+        "scripts/extension_residues.py", "scripts/psn.py", "tools/orca/orca",
+        "metadata/idp_proteins.tsv", "data/raw/alphafold",
+    output: directory("data/processed/extension"), "results/extension/proteins.tsv"
+    shell: "python scripts/extension_residues.py"
+
+rule extension_analysis:
+    input: "scripts/extension_analysis.py", "scripts/figstyle.py", "metadata/idp_proteins.tsv", "data/processed/extension"
+    output:
+        "results/extension/predictors.tsv", "results/extension/differences.tsv",
+        "results/extension/cond_folded.tsv", "results/extension/coefficients.tsv",
+        "results/extension/degree_control.tsv", "results/extension/degree_profiles.tsv",
+        "results/extension/fig_ext_predictors.png", "results/extension/fig_ext_cond_folded.png",
+        "results/extension/fig_ext_degree_control.png",
+    shell: "python scripts/extension_analysis.py"

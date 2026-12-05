@@ -38,6 +38,7 @@ R = Path("../results")
 cfg = yaml.safe_load(open("../config/config.yaml"))
 MAIN = float(cfg["network"]["cutoff"])
 ev = cfg["evaluation"]
+K = ev["main_K"]
 SCALE = str((ev["pca_scale"] if isinstance(ev["pca_scale"], list) else [ev["pca_scale"]])[0])
 
 
@@ -74,8 +75,9 @@ sweep_n = [r for r in res if r["dataset"] == "sweep"][0]["n_domains"]
 
 
 def best(level, name, rows=main):
-    return max((r for r in rows if r["level"] == level and r["feature_set"] == name),
-               key=lambda r: float(r["aupr"]))
+    """Row of a feature set at one level; ordered sets at the fixed long-range K (main_K)."""
+    k = str(K) if name.startswith(("Ordered", "NormOrdered")) else ""
+    return next(r for r in rows if r["level"] == level and r["feature_set"] == name and r["K"] == k)
 
 
 nb = {lv: best(lv, "NormOrderedGraphlet-3-4") for lv in LEVELS}
@@ -175,11 +177,11 @@ by the shorter domain, distance = 1 − TM-score. -->
 
 ## Which features recover CATH similarity (RQ1, RQ2)
 
-![AUPR of each feature set over all `{python} main[0]["n_domains"]` domains at `{python} f"{MAIN:g}"` Å. Ordered sets show the best long-range K. Dashed line: random (fraction of positive pairs).](../results/figures/fig1_feature_sets.png){#fig-sets}
+![AUPR of each feature set over all `{python} main[0]["n_domains"]` domains at `{python} f"{MAIN:g}"` Å; ordered sets at long-range K = `{python} K`. Dashed line: random (fraction of positive pairs).](../results/figures/fig1_feature_sets.png){#fig-sets}
 
 ```{python}
 #| label: tbl-sets
-#| tbl-cap: "Best AUPR (AUROC) of each feature set; K = best long-range K. Random AUPR in the last row."
+#| tbl-cap: "AUPR (AUROC) of each feature set; ordered sets at the fixed long-range K. Random AUPR in the last row."
 rows = []
 for name in ["Existing-all", "Graphlet-3-4", "NormGraphlet-3-4", "OrderedGraphlet-3-4",
              "NormOrderedGraphlet-3-4"]:
@@ -219,14 +221,16 @@ normalised ordered graphlets still recognise folds on length-matched pairs. -->
 
 ## Comparison with TM-align
 
-![Graphlets and TM-align on the same `{python} f"{int(rt['pairs']):,}"` pairs.](../results/figures/fig5_tmalign.png){#fig-tmalign}
+![Graphlets (K = `{python} K`) and TM-align on the same `{python} f"{int(rt['pairs']):,}"` pairs; error bars: 95% CI from bootstrapping domains.](../results/figures/fig5_tmalign.png){#fig-tmalign}
 
 ```{python}
 #| label: tbl-tmalign
-#| tbl-cap: "AUPR on the same subset of pairs; Spearman ρ between TM-score and graphlet similarity; runtime."
+#| tbl-cap: "AUPR [95% CI] on the same subset of pairs; Spearman ρ between TM-score and graphlet similarity."
 rows = []
 for m in ["TM-align", "NormOrderedGraphlet-3-4", "Existing-all"]:
-    row = [NAMES[m]] + [f"{float(tm[lv + m]['aupr']):.3f}" for lv in LEVELS]
+    row = [NAMES[m]] + [f"{float(tm[lv + m]['aupr']):.3f}"
+                        + (f" [{float(tm[lv + m]['aupr_lo']):.3f}–{float(tm[lv + m]['aupr_hi']):.3f}]"
+                           if tm[lv + m].get("aupr_lo") else "") for lv in LEVELS]
     row.append(agree[m]["spearman_rho"] if m in agree else "")
     rows.append(row)
 table(["Method", "Class", "Fold", "Fold, no homology", "ρ with TM-score"], rows)

@@ -46,6 +46,8 @@ select-idp-proteins = { cmd = "python scripts/select_idp_proteins.py", depends-o
 tmalign-subset = "python scripts/tmalign_subset.py"
 compare-tmalign = "python scripts/compare_tmalign.py"
 make-figures = "python scripts/make_figures.py"
+extension-residues = "python scripts/extension_residues.py"
+extension-analysis = "python scripts/extension_analysis.py"
 
 [pypi-dependencies]
 tmtools = ">=0.3.0, <0.4"
