@@ -1,5 +1,7 @@
 # Graphlet protein structure
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888757.svg)](https://doi.org/10.5281/zenodo.24888757)
+
 Can graphlets of residue-contact networks recognise protein structural
 similarity without explicit structural alignment? Using 1,710 CATH domains
 (3 classes, 57 topologies), we compare simple network statistics, graphlets
@@ -89,6 +91,7 @@ See `docs/ai-use.md`.
 
 ## Cite
 
+Archived on Zenodo: <https://doi.org/10.5281/zenodo.24888757>.
 See `CITATION.cff` (GitHub: "Cite this repository").
 
 ## License
