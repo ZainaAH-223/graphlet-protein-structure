@@ -39,6 +39,35 @@ runs the same command on every push.
 Disorder extension (not part of `reproduce` yet):
 `pixi run snakemake --cores all extension`. All tasks: `pixi task list`.
 
+### In a container (Docker)
+
+`containers/Dockerfile` builds an image of the Pixi environment from
+`pixi.lock` (lesson 08), so the container and your laptop run the same
+package versions. Build it from the project folder:
+
+```bash
+docker build --platform linux/amd64 -f containers/Dockerfile \
+  --build-arg ENV_NAME=default -t graphlet-protein-structure:0.1.0 .
+```
+
+Image ID (built 2026-12-07, Docker Desktop on an Apple M5 Pro):
+`sha256:8cf9d100bc0c9971a2ce66cc8f3da5d9b82b04a39e89cdc277c1665ff32a7a5d`
+
+Run the workflow in it from a fresh clone, with the project mounted at `/work`:
+
+```bash
+docker run --rm --platform linux/amd64 -v "$PWD":/work -w /work \
+  graphlet-protein-structure:0.1.0 snakemake --cores all
+```
+
+Tested on 2026-12-07 (Apple M5 Pro, `linux/amd64` through emulation, about
+65 minutes): all analysis steps ran in the container. The results matched the
+run on macOS except in the fourth decimal of some AUPR values (largest
+difference 0.0007, from different linear algebra libraries); all counts were
+identical. The last step, rendering the Quarto report, failed under emulation
+because the Jupyter kernel did not respond; it renders natively on macOS and
+on Linux (GitHub Actions).
+
 ## Hardware
 
 Measured on a GitHub Actions runner (ubuntu-latest, 4 cores): the full
