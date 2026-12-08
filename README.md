@@ -36,7 +36,7 @@ downloads the raw data and checks its checksums, builds ORCA at a pinned
 commit, runs the Snakemake workflow and renders the report. A GitHub Action
 runs the same command on every push.
 
-Disorder extension (not part of `reproduce` yet):
+The disorder extension is part of `reproduce`; to run only that part:
 `pixi run snakemake --cores all extension`. All tasks: `pixi task list`.
 
 ### In a container (Docker)

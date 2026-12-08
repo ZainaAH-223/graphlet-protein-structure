@@ -51,6 +51,8 @@ extension:
   cv_folds: 5                 # cross-validation with whole proteins held out
   bootstrap: 1000             # resamples of proteins for 95% CIs
   degree_bin_min: 300         # degree control: skip degrees with fewer residues (own choice)
+  plddt_bands: [50, 70, 90]   # AlphaFold DB confidence bands: <50, 50-70, 70-90, >=90 (Varadi et al. 2022)
+  matched_min: 20             # a degree x band box is used only with >= 20 residues of each class (own choice)
 tmalign:
   per_fold: 10 #first 10 per fold from domains.tsv
   normalise: shorter
