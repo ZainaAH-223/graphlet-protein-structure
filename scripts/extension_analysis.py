@@ -9,6 +9,8 @@ Writes: results/extension/
                      low-pLDDT disordered residues (median percentile)
   coefficients.tsv   standardised logistic-regression weights of the degree + GDV model
   degree_control.tsv AUROC of graphlet shape among residues with the same degree (95% CIs)
+  degree_control_matched.tsv  the same at equal degree AND AlphaFold DB pLDDT band, and among pLDDT >= 70 only
+  plddt_matching.tsv  per degree x band: residues and median pLDDT of each class (checks the matching)
   degree_profiles.tsv  orbit proportions, disordered minus ordered, at each degree
   fig_ext_predictors.png, fig_ext_cond_folded.png, fig_ext_degree_control.png (journal style,
                      scripts/figstyle.py)
@@ -202,6 +204,67 @@ for k in bins:
     prof.append({"degree": int(k), **{f"o{i}": round(100 * v, 2) for i, v in enumerate(diff)}})
 
 
+
+# ---- pLDDT-matched degree control: same degree AND same AlphaFold DB confidence band
+# (bands: Varadi et al. 2022). Asks whether the wiring difference survives once AlphaFold's
+# confidence is held fixed, so it is not only "AlphaFold was unsure here".
+band = np.digitize(d["plddt"], cfg["plddt_bands"])     # 0: <50, 1: 50-70, 2: 70-90, 3: >=90
+MIN = cfg["matched_min"]
+
+
+def matched_auc(ix):
+    """AUROC inside each pLDDT band, averaged with weights = disordered x ordered pairs."""
+    num = den = 0.0
+    for b in np.unique(band[ix]):
+        s = ix[band[ix] == b]
+        pos, neg = (y[s] == 1).sum(), (y[s] == 0).sum()
+        if pos >= MIN and neg >= MIN:
+            num += pos * neg * roc_auc_score(y[s], shape_score[s])
+            den += pos * neg
+    return num / den if den else np.nan
+
+
+def high_conf_auc(ix):
+    """Plain AUROC among residues with pLDDT >= 70 only (conditionally folded vs ordered)."""
+    s = ix[d["plddt"][ix] >= HI]
+    pos, neg = (y[s] == 1).sum(), (y[s] == 0).sum()
+    return roc_auc_score(y[s], shape_score[s]) if pos >= MIN and neg >= MIN else np.nan
+
+
+mb = {k: {"m": [], "h": []} for k in bins}
+for _ in range(cfg["bootstrap"]):
+    idx = np.concatenate([by_prot[g] for g in rng.integers(0, len(acc), len(acc))])
+    for k in bins:
+        ix = idx[rdeg[idx] == k]
+        mb[k]["m"].append(matched_auc(ix))
+        mb[k]["h"].append(high_conf_auc(ix))
+
+
+def ci(v):
+    v = np.array(v, dtype=float)
+    v = v[~np.isnan(v)]
+    return (round(float(np.percentile(v, 2.5)), 4), round(float(np.percentile(v, 97.5)), 4)) if len(v) else ("", "")
+
+
+dcm, match = [], []
+for k in bins:
+    ix = np.where(rdeg == k)[0]
+    m_auc, h_auc = matched_auc(ix), high_conf_auc(ix)
+    (mlo, mhi), (hlo, hhi) = ci(mb[k]["m"]), ci(mb[k]["h"])
+    hc = ix[d["plddt"][ix] >= HI]
+    dcm.append({"degree": int(k),
+                "auroc_matched": "" if np.isnan(m_auc) else round(m_auc, 4), "matched_lo": mlo, "matched_hi": mhi,
+                "highconf_residues": len(hc), "highconf_disordered": int(y[hc].sum()),
+                "auroc_highconf": "" if np.isnan(h_auc) else round(h_auc, 4), "highconf_lo": hlo, "highconf_hi": hhi})
+    for b in range(len(cfg["plddt_bands"]) + 1):
+        s = ix[band[ix] == b]
+        dis, ordd = s[y[s] == 1], s[y[s] == 0]
+        match.append({"degree": int(k), "band": ["<50", "50-70", "70-90", ">=90"][b],
+                      "n_disordered": len(dis), "n_ordered": len(ordd),
+                      "used": bool(len(dis) >= MIN and len(ordd) >= MIN),
+                      "median_plddt_disordered": round(float(np.median(d["plddt"][dis])), 1) if len(dis) else "",
+                      "median_plddt_ordered": round(float(np.median(d["plddt"][ordd])), 1) if len(ordd) else ""})
+
 def write(name, data):
     keys = list(dict.fromkeys(k for r in data for k in r))
     with open(OUT / name, "w", newline="") as f:
@@ -214,6 +277,8 @@ write("differences.tsv", diffs)
 write("cond_folded.tsv", cf)
 write("coefficients.tsv", coef)
 write("degree_control.tsv", dc)
+write("degree_control_matched.tsv", dcm)
+write("plddt_matching.tsv", match)
 write("degree_profiles.tsv", prof)
 
 # ---- figures (journal style: scripts/figstyle.py)

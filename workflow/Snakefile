@@ -175,6 +175,7 @@ rule extension_analysis:
         "results/extension/predictors.tsv", "results/extension/differences.tsv",
         "results/extension/cond_folded.tsv", "results/extension/coefficients.tsv",
         "results/extension/degree_control.tsv", "results/extension/degree_profiles.tsv",
+        "results/extension/degree_control_matched.tsv", "results/extension/plddt_matching.tsv",
         "results/extension/fig_ext_predictors.png", "results/extension/fig_ext_cond_folded.png",
         "results/extension/fig_ext_degree_control.png",
     shell: "python scripts/extension_analysis.py"
