@@ -49,6 +49,7 @@ from sklearn.metrics import average_precision_score, precision_recall_curve, roc
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 import sys
@@ -327,16 +328,29 @@ bottom_legend(fig, [Patch(facecolor=c, edgecolor="black", linewidth=0.6,
                     for c, (g, m) in zip(gcol, groups3.items())], ncol=1, y=-0.0)
 save(fig, OUT / "fig_ext_cond_folded.png")
 
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.8), gridspec_kw={"width_ratios": [1, 1.35]})
-lo = [r["auroc_lo"] for r in dc]
-bars(a1, [r["auroc_shape"] for r in dc], [BLUE if l > 0.5 else LIGHTGREY for l in lo],
-     [str(r["degree"]) for r in dc], lo, [r["auroc_hi"] for r in dc])
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.8, 3.0), gridspec_kw={"width_ratios": [1.3, 1.2]})
+# panel a: one point + 95% CI per degree for each comparison; filled = CI above 0.5
+series = [("equal degree", GREY, "o", [(r["auroc_shape"], r["auroc_lo"], r["auroc_hi"]) for r in dc]),
+          ("+ same pLDDT band", BLUE, "s", [(r["auroc_matched"], r["matched_lo"], r["matched_hi"]) for r in dcm]),
+          ("+ pLDDT ≥ 70 only", LIGHTBLUE, "^", [(r["auroc_highconf"], r["highconf_lo"], r["highconf_hi"]) for r in dcm])]
+for j, (name, col, mk, vals) in enumerate(series):
+    for i, (v, lo_, hi_) in enumerate(vals):
+        if v == "" or lo_ == "":
+            continue
+        x = i + (j - 1) * 0.25
+        a1.plot([x, x], [lo_, hi_], color=col, linewidth=0.9, zorder=2)
+        a1.plot(x, v, marker=mk, markersize=4.5, color=col, markeredgecolor="black" if lo_ > 0.5 else col,
+                markerfacecolor=col if lo_ > 0.5 else "white", markeredgewidth=0.6, linestyle="none", zorder=3)
+a1.set_xticks(range(len(dc)), [str(r["degree"]) for r in dc])
 random_line(a1, 0.5)
-a1.set_ylim(0.3, 0.9)
+a1.set_ylim(0.2, 0.9)
 a1.set_xlabel("Number of contacts (degree)")
 a1.set_ylabel("AUROC of graphlet shape\n(95% CI)")
 a1.set_title("Disordered vs ordered at equal degree")
-letter(a1, "a", x=-0.24)
+a1.legend(handles=[Line2D([], [], color=c, marker=m, markersize=4.5, markeredgecolor="black",
+                          markeredgewidth=0.6, label=n) for n, c, m, _ in series],
+          loc="upper right", fontsize=7, frameon=False, handlelength=1.2)
+letter(a1, "a", x=-0.2)
 M = np.array([[r[f"o{i}"] for i in range(1, 15)] for r in prof])
 lim = np.abs(M).max()
 im = a2.imshow(M, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto")
