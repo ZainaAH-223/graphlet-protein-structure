@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Graphlet Protein Structure"
+title: "Alignment-free protein structure comparison with graphlets of residue-contact networks"
 abstract: "Alignment-free protein structure comparison using graphlets of residue contact networks"
 type: software
 authors:
