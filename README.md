@@ -1,4 +1,4 @@
-# Graphlet protein structure
+# Alignment-free protein structure comparison with graphlets of residue-contact networks
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888757.svg)](https://doi.org/10.5281/zenodo.24888757)
 
