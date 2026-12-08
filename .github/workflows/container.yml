@@ -1,0 +1,53 @@
+# Run the whole workflow inside the Docker image built from pixi.lock (lesson 08).
+# GitHub's runners are linux/amd64, so the image runs natively here (no emulation),
+# including the Quarto report. Adapted from the course's containers.yml.
+#
+# It takes as long as the Reproduce check (about 2.5 hours), so it runs only
+# when started by hand (Actions tab -> Container -> Run workflow) and on releases.
+name: Container
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Fresh clone
+        uses: actions/checkout@v7
+
+      - name: Build the image from pixi.lock
+        run: |
+          docker build --platform linux/amd64 -f containers/Dockerfile \
+            --build-arg ENV_NAME=default -t graphlet-protein-structure:ci .
+          echo "Image ID:"
+          docker image inspect graphlet-protein-structure:ci --format '{{.Id}}'
+
+      - name: Same Python in the image as in pixi.lock
+        run: docker run --rm graphlet-protein-structure:ci python --version
+
+      - name: Rebuild every result from raw data inside the container
+        run: |
+          docker run --rm -v "$PWD":/work -w /work graphlet-protein-structure:ci \
+            snakemake --cores all
+
+      - name: The report was rendered inside the container
+        run: ls -l reports/report.html reports/report.pdf
+
+      - name: Committed files must not change when the analysis runs
+        run: git status --porcelain && git diff --exit-code
+
+      - name: Keep the results for 7 days
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: container-results
+          path: |
+            results/
+            reports/*.html
+            reports/*.pdf
+          if-no-files-found: ignore
+          retention-days: 7
