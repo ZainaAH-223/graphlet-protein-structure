@@ -112,7 +112,7 @@ rule evaluate:
     shell: "python scripts/evaluate.py"
 
 rule length_sensitivity:
-    input: "scripts/length_sensitivity.py", "scripts/evaluation_lib.py", "results/evaluation/results.tsv"
+    input: "scripts/length_sensitivity.py", "scripts/evaluation_lib.py", "metadata/domains.tsv", "results/networks/network_summary.tsv", FEATURES
     output: "results/evaluation/length_sensitivity.tsv"
     shell: "python scripts/length_sensitivity.py"
 
