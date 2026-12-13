@@ -1,6 +1,6 @@
 # Alignment-free protein structure comparison with graphlets of residue-contact networks
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888757.svg)](https://doi.org/10.5281/zenodo.24888757)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24888756.svg)](https://doi.org/10.5281/zenodo.24888756)
 
 Can graphlets of residue-contact networks recognise protein structural
 similarity without explicit structural alignment? Using 1,710 CATH domains
@@ -120,7 +120,7 @@ See `docs/ai-use.md`.
 
 ## Cite
 
-Archived on Zenodo: <https://doi.org/10.5281/zenodo.24888757>.
+Archived on Zenodo: <https://doi.org/10.5281/zenodo.24888756>.
 See `CITATION.cff` (GitHub: "Cite this repository").
 
 ## License
