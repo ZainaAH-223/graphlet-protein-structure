@@ -6,7 +6,7 @@ description = "Alignment-free protein structure comparison using graphlets of re
 authors = ["Zaina Alhemeiri <zaina.alhemeiri@mbzuai.ac.ae>"]
 channels = ["conda-forge", "bioconda"]
 platforms = ["linux-64", "osx-arm64"]
-version = "0.1.0"
+version = "1.0.0"
 
 [dependencies]
 python = "3.13.*"

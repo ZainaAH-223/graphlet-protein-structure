@@ -122,7 +122,7 @@ for r in rejected:
 ```
 
 Protein domains were taken from the CATH v4.4.0 S40 non-redundant set
-[@sillitoe2015], so no two domains share more than 40% sequence identity. Domains were kept if
+[@waman2025], so no two domains share more than 40% sequence identity. Domains were kept if
 they were X-ray structures with resolution ≤ `{python} cfg["dataset"]["max_resolution"]` Å
 [@wang2003] and ≥ `{python} cfg["dataset"]["min_length"]` residues [@newaz2020]. Following
 GRAFENE, a fold (CATH topology) was used only if it had at least
