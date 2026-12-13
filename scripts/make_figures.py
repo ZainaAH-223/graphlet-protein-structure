@@ -9,8 +9,7 @@ Writes: results/figures/
   fig4_length.png        length sensitivity: correlation with |Δ length|; length-matched pairs
   fig5_tmalign.png       graphlets vs TM-align on the same subset of pairs (95% CIs)
 Main PCA setting (first value of evaluation.pca_scale); ordered sets at the fixed long-range K
-(evaluation.main_K) except in fig 2, which shows every K, and fig 4, which uses each set's
-best K from length_sensitivity.py. Style: scripts/figstyle.py.
+(evaluation.main_K) except in fig 2, which shows every K. Style: scripts/figstyle.py.
 """
 import csv
 import sys

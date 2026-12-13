@@ -2,8 +2,7 @@
 to protein length").
 
 Run from the project folder:  pixi run length-sensitivity
-Reads:  results/evaluation/results.tsv (to pick each feature set's best K per level),
-        metadata/domains.tsv, results/networks/network_summary.tsv (node counts),
+Reads:  metadata/domains.tsv, results/networks/network_summary.tsv (node counts),
         data/processed/{graphlets,ordered_graphlets,network_measures}/<domain>.tsv
 Writes: results/evaluation/length_sensitivity.tsv
 For the main set (all domains, main cutoff, main PCA setting), per CATH level:
@@ -13,6 +12,7 @@ For the main set (all domains, main cutoff, main PCA setting), per CATH level:
   3. AUPR/AUROC on length-matched pairs only (|n_i - n_j| <= evaluation.length_match),
      where length cannot help. Same idea as GRAFENE's equal-size PSN sets (Faisal et al.
      2017), applied as a pair filter because our data set is smaller.
+Ordered feature sets use the fixed long-range K (evaluation.main_K), as everywhere else.
 """
 import csv
 from pathlib import Path
@@ -42,12 +42,7 @@ matched = dlen <= MATCH
 targets = level_targets(meta, iu)          # level -> (y, keep-mask)
 
 feat = load_features(domains, cutoffs=[MAIN])
-best = {}                                  # (feature_set, level) -> best K at main setting
-for r in read_tsv(OUT / "results.tsv"):
-    if r["dataset"] == "main" and r["pca_scale"] == str(SCALE) and r["K"] != "":
-        key = (r["feature_set"], r["level"])
-        if key not in best or float(r["aupr"]) > best[key][1]:
-            best[key] = (int(r["K"]), float(r["aupr"]))
+MAIN_K = ev["main_K"]                       # one fixed long-range K for every ordered set
 
 
 def scores(t, s):
@@ -67,7 +62,7 @@ for level, (y, keep) in targets.items():
                  "n_matched_pairs": int((base & matched).sum())})
     for name in ["Existing-all", "Graphlet-3-4", "NormGraphlet-3-4",
                  "OrderedGraphlet-3-4", "NormOrderedGraphlet-3-4"]:
-        K = best[(name, level)][0] if (name, level) in best else None
+        K = MAIN_K if name.startswith(("Ordered", "NormOrdered")) else None
         D, _, _ = pca_distance(feat[(name, MAIN, K)], SCALE, ev)
         dist = D[iu]
         a, b = scores(y[base], -dist[base])

@@ -4,10 +4,28 @@ Run from the project folder:  pixi run download
 """
 import csv
 import hashlib
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 SOURCES = Path("metadata/sources.tsv")
+
+TRIES = 5   # a large file from a busy server sometimes arrives cut off; try again before failing
+
+
+def fetch(url, tmp):
+    """Download url to tmp; retry on a cut-off transfer or a network error."""
+    for attempt in range(1, TRIES + 1):
+        try:
+            urllib.request.urlretrieve(url, tmp)
+            return
+        except (urllib.error.ContentTooShortError, urllib.error.URLError, ConnectionError, TimeoutError) as err:
+            if attempt == TRIES:
+                raise
+            wait = 30 * attempt
+            print(f"    {type(err).__name__}; retrying in {wait} s ({attempt}/{TRIES})", flush=True)
+            time.sleep(wait)
 CHECKSUMS = Path("metadata/checksums.sha256")
 
 # checksums from earlier runs (file -> sha256)
@@ -25,7 +43,7 @@ with SOURCES.open() as f:
         if not path.exists():
             print(f"downloading {path}")
             tmp = path.with_name(path.name + ".part")   # only complete downloads get the real name
-            urllib.request.urlretrieve(row["url"], tmp)
+            fetch(row["url"], tmp)
             tmp.rename(path)
         h = hashlib.sha256()
         with path.open("rb") as fh:                      # chunked: works for large files
